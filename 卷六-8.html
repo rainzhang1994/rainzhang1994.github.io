@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>卷六 八、暗处的剑 - 少年白马·人间灯火</title>
+<style>
+/* ===== 少年白马·人间灯火 站点样式 ===== */
+:root {
+  --bg: #f7f3ec;
+  --bg-deep: #efe7da;
+  --ink: #3a3228;
+  --ink-soft: #6b5f4f;
+  --accent: #8a3b3b;
+  --accent-dark: #6e2f2f;
+  --gold: #b08d57;
+  --paper: #fffdf8;
+  --line: #e3d8c6;
+  --header-bg: #2b2620;
+  --header-ink: #f2ead9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.9;
+}
+
+.container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+/* ===== 头部导航 ===== */
+.site-header {
+  background: var(--header-bg);
+  position: sticky; top: 0; z-index: 50;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 20px; }
+.brand {
+  color: var(--header-ink); font-size: 1.25rem; font-weight: 700; letter-spacing: 2px;
+  text-decoration: none;
+}
+.site-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.site-nav a {
+  color: #c9bda6;
+  text-decoration: none; padding: 4px 12px; border-radius: 999px; font-size: .95rem;
+  transition: background .2s, color .2s;
+}
+.site-nav a:hover { background: rgba(255,255,255,.12); color: #fff; }
+.site-nav a.active { background: var(--accent); color: #fff; }
+
+/* ===== 页脚 ===== */
+.site-footer {
+  margin-top: 60px; padding: 30px 0 40px;
+  background: var(--header-bg); color: #a99d89;
+  font-size: .85rem; text-align: center; line-height: 1.8;
+}
+
+/* ===== 首页 Hero ===== */
+.hero { text-align: center; padding: 72px 20px 48px; }
+.hero h1 {
+  font-size: 2.6rem; letter-spacing: 6px; color: var(--accent-dark);
+  text-shadow: 0 1px 0 rgba(255,255,255,.6);
+}
+.hero .sub { margin-top: 10px; color: var(--gold); font-size: 1.05rem; letter-spacing: 2px; }
+.hero .desc { margin-top: 22px; color: var(--ink-soft); line-height: 2; }
+.hero-actions { margin-top: 34px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 10px 30px; border-radius: 999px; text-decoration: none;
+  font-size: 1rem; letter-spacing: 1px; transition: all .2s; border: 1px solid transparent;
+}
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-dark); }
+.btn.ghost { border-color: var(--gold); color: var(--accent-dark); }
+.btn.ghost:hover { background: var(--bg-deep); }
+
+/* ===== 通用区块 ===== */
+.page-hero { text-align: center; padding: 48px 20px 28px; }
+.page-hero h1 { font-size: 2rem; letter-spacing: 4px; color: var(--accent-dark); }
+.page-hero p { color: var(--ink-soft); margin-top: 8px; }
+.index-section { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; margin-bottom: 26px; }
+.index-section h2 { color: var(--accent-dark); font-size: 1.25rem; letter-spacing: 2px; margin-bottom: 14px; border-left: 4px solid var(--gold); padding-left: 12px; }
+.index-section p { color: var(--ink); margin-bottom: 10px; text-indent: 0; }
+.plain-list { list-style: none; }
+.plain-list li { padding: 6px 0; color: var(--ink-soft); }
+.plain-list li::before { content: "· "; color: var(--gold); }
+
+/* ===== 卷册速览 ===== */
+.vol-strip { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.vol-item {
+  width: 108px; padding: 14px 8px; text-align: center;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  transition: transform .2s, box-shadow .2s;
+}
+.vol-item:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,.08); }
+.vol-item span { display: block; color: var(--gold); font-size: .85rem; letter-spacing: 1px; }
+.vol-item p { margin-top: 6px; color: var(--accent-dark); font-weight: 700; }
+
+/* ===== 目录 ===== */
+.toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; padding: 10px 0 30px; }
+.vol-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; }
+.vol-card h2 { color: var(--accent-dark); font-size: 1.15rem; letter-spacing: 2px; margin-bottom: 12px; border-left: 4px solid var(--gold); padding-left: 10px; }
+.vol-card ul { list-style: none; }
+.vol-card li { padding: 4px 0; }
+.vol-card a { color: var(--ink); text-decoration: none; }
+.vol-card a:hover { color: var(--accent); }
+
+/* ===== 阅读页 ===== */
+.reader { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
+.vol-title { text-align: center; font-size: 2rem; letter-spacing: 6px; color: var(--accent-dark); margin: 20px 0 30px; }
+.chapter-title { text-align: center; font-size: 1.35rem; letter-spacing: 3px; color: var(--accent); margin: 34px 0 22px; }
+.reader p {
+  font-size: 1.06rem; text-indent: 2em; margin-bottom: 18px; color: var(--ink);
+}
+.divider { border: none; border-top: 1px dashed var(--gold); margin: 34px auto; width: 40%; }
+
+/* ===== 上下章 ===== */
+.pager { display: flex; justify-content: space-between; gap: 12px; margin: 48px 0 20px; }
+.pager a {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 999px;
+  padding: 8px 20px; text-decoration: none; color: var(--accent-dark); font-size: .95rem;
+  transition: all .2s; max-width: 46%;
+}
+.pager a:hover { background: var(--bg-deep); border-color: var(--gold); }
+.pager .disabled { visibility: hidden; }
+
+/* ===== 人物页 ===== */
+.char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; padding: 10px 0 30px; }
+.char-card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+  padding: 24px; display: flex; gap: 18px; align-items: flex-start;
+  border-top: 4px solid var(--accent, var(--gold));
+  transition: transform .2s, box-shadow .2s;
+}
+.char-card:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(0,0,0,.08); }
+.char-avatar { flex: 0 0 110px; }
+.char-avatar svg { width: 110px; height: 110px; border-radius: 50%; background: var(--bg-deep); }
+.char-info h2 { color: var(--accent-dark); font-size: 1.3rem; letter-spacing: 2px; }
+.char-title { color: var(--gold); font-size: .9rem; margin-top: 2px; }
+.char-role { color: var(--ink-soft); font-size: .88rem; margin-top: 6px; }
+.char-tags { color: var(--ink-soft); font-size: .85rem; margin-top: 8px; line-height: 1.7; }
+.char-card blockquote {
+  margin-top: 10px; padding: 8px 12px; background: var(--bg); border-left: 3px solid var(--gold);
+  color: var(--accent-dark); font-size: .92rem; font-style: italic;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.9rem; }
+  .header-inner { flex-direction: column; }
+  .char-card { flex-direction: column; align-items: center; text-align: center; }
+  .char-card blockquote { text-align: left; }
+  .reader p { font-size: 1rem; }
+}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">少年白马·人间灯火</a>
+    <nav class="site-nav">
+        <a href="index.html">首页</a>
+        <a href="toc.html" class="active">目录</a>
+        <a href="characters.html">人物</a>
+        <a href="about.html">关于</a>
+        
+    </nav>
+  </div>
+</header>
+<main class="container reader">
+<h2 class="chapter-title">八、暗处的剑</h2>
+<p>灰鹤没有善罢甘休。</p>
+<p>他不敢闯赤王府的别院，可他也不是吃素的。第三天夜里，别院外面忽然火光冲天，十几辆装满干柴的马车堵住了所有出口，灰鹤站在火圈外，声音阴恻恻地传进来：&quot;赤王殿下，在下无意冒犯，只要叶安世一人。把他交出来，在下即刻退兵。&quot;</p>
+<p>萧羽站在院墙上，玄色的锦袍被火光映得发红，语气却平静得像一潭死水：&quot;灰鹤，本王倒要看看，你今日能不能踏进这院子一步。&quot;</p>
+<p>&quot;殿下这是要护着一个&#x27;已死之人&#x27;的儿子？&quot;</p>
+<p>&quot;他是本王的弟弟。&quot;</p>
+<p>灰鹤沉默了一下，随即阴冷地笑了：&quot;那在下，就得罪了。&quot;</p>
+<p>火势渐起，萧羽带来的侍卫虽然精锐，可灰鹤的人出手全是不要命的打法。无心握紧剑，要往外冲，被萧羽一把按住：&quot;老实待着。&quot;</p>
+<p>&quot;哥！&quot;</p>
+<p>&quot;我说了，&quot;萧羽看着他，一字一句，&quot;有哥在。&quot;</p>
+<p>他说完，忽然拔剑。萧羽的剑法不算顶好，可那一剑递出去，堂堂正正，带着一股皇家气象——那是他请了无数名师、练了十几年的剑，是皇子的剑，是君王的剑。灰鹤的刀迎上来，两柄兵刃撞在一起，火星四溅。</p>
+<p>就在此时，火圈外的黑暗里，忽然传来一声极轻的叹息。</p>
+<p>紧接着，一柄剑从夜色里飞出来。那剑不快，不奇，甚至有些笨拙，像老农挥锄，像渔夫收网——可剑势一起，满天的火光忽然都静了，火苗齐齐矮了三分，像被什么东西压住了。</p>
+<p>灰鹤的瞳孔猛地一缩。他认得这一剑。他做梦都不会忘这一剑——那是叶鼎之的剑，是当年那个让整个天外天都俯首的人，压箱底的剑。</p>
+<p>&quot;叶……&quot;灰鹤的声音都在抖，&quot;叶鼎之？！他没死？！&quot;</p>
+<p>剑光过后，一个玄色的身影从黑暗里走出来。他蒙着面，只露出一双眼睛，手里提着那柄无名铁剑，站在火光与黑暗的交界处。他没有说话，只是站在那里，可所有人都觉得，那柄剑像是随时会再飞出来。</p>
+<p>&quot;不可能……&quot;灰鹤连连后退，&quot;你明明死了！我亲眼看见你死在城楼下！&quot;</p>
+<p>蒙面人依然不说话。他只是抬起手，剑尖遥遥一指灰鹤——然后，他身后，忽然又传来一声懒洋洋的笑。</p>
+<p>&quot;哟，这么热闹？&quot;</p>
+<p>百里东君拎着酒壶，不知从哪儿晃了出来，笑眯眯地站在蒙面人身边：&quot;打架这种事，怎么能少了我百里东君？雪月城的雷梦杀还等着我回去下棋呢，你们可别耽误我的功夫。&quot;</p>
+<p>灰鹤彻底傻了。一个&quot;死了&quot;的叶鼎之已经够他受的，再加一个雪月城城主——他这条命，今晚怕是交代在这儿了。</p>
+<p>&quot;灰鹤，&quot;百里东君慢悠悠地说，&quot;天外天的旧账，早该翻篇了。你今日抓他儿子，是想让死去的人在地下都不得安生？&quot;</p>
+<p>灰鹤浑身发抖。就在此时，火圈外最高的那处屋脊上，不知何时多了一个人影。白衣，长发，背对着火光，看不清面容，只看得见衣袂被夜风吹起，猎猎作响。</p>
+<p>&quot;大人！&quot;灰鹤失声，&quot;您怎么来了！&quot;</p>
+<p>那人没有理他。她站在屋脊上，看着火光里那个蒙面的玄衣身影，看了很久很久，久到火都矮了几分，才轻轻开口，声音带着一丝说不清的沙哑：&quot;叶鼎之，原来你真的还活着。&quot;</p>
+<p>院子里静了一瞬。</p>
+<p>叶鼎之没有说话。他只是微微抬头，望向那处屋脊，目光平静。</p>
+<p>&quot;我找了你三十年。&quot;那人又说，声音很轻，&quot;找遍了天下，没想到你躲在姑苏城外种菜。&quot;</p>
+<p>她顿了顿，忽然笑了一下，那个笑里，有释然，有不甘，也有一点说不清的倦：&quot;罢了。你的儿子，我不会再动。天外天的事，到此为止。&quot;</p>
+<p>说完，她没有再回头，转身，身影没入夜色，像一阵风，散了。</p>
+<p>灰鹤跪在地上，重重地磕了个头，带着人，潮水一般地退去了。</p>
+<p>火被人七手八脚地扑灭。百里东君走过去，拍了拍蒙面人的肩，压低声音，语气却带着笑：&quot;云哥，你这一出，比当年假死还精彩。&quot;</p>
+<p>蒙面人扯下面巾，正是叶鼎之。他望着玥卿离去的方向，沉默了一会儿，忽然轻声说：&quot;她瘦了。&quot;</p>
+<p>百里东君愣了一下，随即叹了口气，没接话。有些事，说不清对错，也说不清谁欠谁——好在，都过去了。</p>
+<p>黑暗中，更远的地方，一个背负长剑的身影缓缓转过身，沿着来路慢慢往回走。他走了很远，才停下脚步，抬头望着天边的月亮，低声自言自语了一句：&quot;当年那一剑……原来是我看走了眼。&quot;</p>
+<p>他顿了顿，又补了一句：&quot;也好。这样，也好。&quot;</p>
+<p>他说完，大步离去，再没有回头。</p>
+<p>无心站在院子中央，眼眶红红的，却倔强地不肯掉眼泪。叶鼎之走过去，揉了揉他的脑袋：&quot;吓着了？&quot;</p>
+<p>&quot;没有。&quot;无心吸了吸鼻子，&quot;就是……爹，你教我那一剑，原来这么厉害。&quot;</p>
+<p>&quot;厉害什么，&quot;叶鼎之说，&quot;就是个种地的。&quot;</p>
+<p>无心再也忍不住，扑进他爹怀里，眼泪哗地就下来了。他忽然觉得，江湖也没那么可怕——因为他有爹，有娘，有哥，还有东君叔。他的身后，站着一整个家。</p>
+<p>萧羽站在一旁，看着这一幕，眼神柔软。他走过来，低声喊了一声：&quot;叶叔。&quot;</p>
+<p>叶鼎之抬起头，看着这个名义上是&quot;敌人之子&quot;、实际上也是自己半个儿子的青年——他是文君的儿子，是他看着长大的孩子，是每年桂花糕都记得往茅草屋送一份的赤王殿下。</p>
+<p>&quot;小羽，&quot;叶鼎之说，声音温和，&quot;谢谢。&quot;</p>
+<p>萧羽笑了：&quot;谢什么，我护我弟弟，天经地义。&quot;</p>
+
+<nav class="pager"><a class="prev" href="卷六-7.html">← 卷六 七、兄弟</a><a class="next" href="卷六-9.html">卷六 九、归家 →</a></nav>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p>《少年白马·人间灯火》——《少年白马醉春风》同人结局改写 · 长篇完结</p>
+    <p>本作品为读者心愿向同人改写，非原著剧情走向；人物与世界观属于《少年白马醉春风》原作（作者：周木楠）。免费分享，请勿用于商业用途。</p>
+  </div>
+</footer>
+</body>
+</html>

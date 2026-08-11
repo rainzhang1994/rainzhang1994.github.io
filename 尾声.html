@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>尾声 尾声 - 少年白马·人间灯火</title>
+<style>
+/* ===== 少年白马·人间灯火 站点样式 ===== */
+:root {
+  --bg: #f7f3ec;
+  --bg-deep: #efe7da;
+  --ink: #3a3228;
+  --ink-soft: #6b5f4f;
+  --accent: #8a3b3b;
+  --accent-dark: #6e2f2f;
+  --gold: #b08d57;
+  --paper: #fffdf8;
+  --line: #e3d8c6;
+  --header-bg: #2b2620;
+  --header-ink: #f2ead9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.9;
+}
+
+.container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+/* ===== 头部导航 ===== */
+.site-header {
+  background: var(--header-bg);
+  position: sticky; top: 0; z-index: 50;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 20px; }
+.brand {
+  color: var(--header-ink); font-size: 1.25rem; font-weight: 700; letter-spacing: 2px;
+  text-decoration: none;
+}
+.site-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.site-nav a {
+  color: #c9bda6;
+  text-decoration: none; padding: 4px 12px; border-radius: 999px; font-size: .95rem;
+  transition: background .2s, color .2s;
+}
+.site-nav a:hover { background: rgba(255,255,255,.12); color: #fff; }
+.site-nav a.active { background: var(--accent); color: #fff; }
+
+/* ===== 页脚 ===== */
+.site-footer {
+  margin-top: 60px; padding: 30px 0 40px;
+  background: var(--header-bg); color: #a99d89;
+  font-size: .85rem; text-align: center; line-height: 1.8;
+}
+
+/* ===== 首页 Hero ===== */
+.hero { text-align: center; padding: 72px 20px 48px; }
+.hero h1 {
+  font-size: 2.6rem; letter-spacing: 6px; color: var(--accent-dark);
+  text-shadow: 0 1px 0 rgba(255,255,255,.6);
+}
+.hero .sub { margin-top: 10px; color: var(--gold); font-size: 1.05rem; letter-spacing: 2px; }
+.hero .desc { margin-top: 22px; color: var(--ink-soft); line-height: 2; }
+.hero-actions { margin-top: 34px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 10px 30px; border-radius: 999px; text-decoration: none;
+  font-size: 1rem; letter-spacing: 1px; transition: all .2s; border: 1px solid transparent;
+}
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-dark); }
+.btn.ghost { border-color: var(--gold); color: var(--accent-dark); }
+.btn.ghost:hover { background: var(--bg-deep); }
+
+/* ===== 通用区块 ===== */
+.page-hero { text-align: center; padding: 48px 20px 28px; }
+.page-hero h1 { font-size: 2rem; letter-spacing: 4px; color: var(--accent-dark); }
+.page-hero p { color: var(--ink-soft); margin-top: 8px; }
+.index-section { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; margin-bottom: 26px; }
+.index-section h2 { color: var(--accent-dark); font-size: 1.25rem; letter-spacing: 2px; margin-bottom: 14px; border-left: 4px solid var(--gold); padding-left: 12px; }
+.index-section p { color: var(--ink); margin-bottom: 10px; text-indent: 0; }
+.plain-list { list-style: none; }
+.plain-list li { padding: 6px 0; color: var(--ink-soft); }
+.plain-list li::before { content: "· "; color: var(--gold); }
+
+/* ===== 卷册速览 ===== */
+.vol-strip { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.vol-item {
+  width: 108px; padding: 14px 8px; text-align: center;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  transition: transform .2s, box-shadow .2s;
+}
+.vol-item:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,.08); }
+.vol-item span { display: block; color: var(--gold); font-size: .85rem; letter-spacing: 1px; }
+.vol-item p { margin-top: 6px; color: var(--accent-dark); font-weight: 700; }
+
+/* ===== 目录 ===== */
+.toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; padding: 10px 0 30px; }
+.vol-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; }
+.vol-card h2 { color: var(--accent-dark); font-size: 1.15rem; letter-spacing: 2px; margin-bottom: 12px; border-left: 4px solid var(--gold); padding-left: 10px; }
+.vol-card ul { list-style: none; }
+.vol-card li { padding: 4px 0; }
+.vol-card a { color: var(--ink); text-decoration: none; }
+.vol-card a:hover { color: var(--accent); }
+
+/* ===== 阅读页 ===== */
+.reader { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
+.vol-title { text-align: center; font-size: 2rem; letter-spacing: 6px; color: var(--accent-dark); margin: 20px 0 30px; }
+.chapter-title { text-align: center; font-size: 1.35rem; letter-spacing: 3px; color: var(--accent); margin: 34px 0 22px; }
+.reader p {
+  font-size: 1.06rem; text-indent: 2em; margin-bottom: 18px; color: var(--ink);
+}
+.divider { border: none; border-top: 1px dashed var(--gold); margin: 34px auto; width: 40%; }
+
+/* ===== 上下章 ===== */
+.pager { display: flex; justify-content: space-between; gap: 12px; margin: 48px 0 20px; }
+.pager a {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 999px;
+  padding: 8px 20px; text-decoration: none; color: var(--accent-dark); font-size: .95rem;
+  transition: all .2s; max-width: 46%;
+}
+.pager a:hover { background: var(--bg-deep); border-color: var(--gold); }
+.pager .disabled { visibility: hidden; }
+
+/* ===== 人物页 ===== */
+.char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; padding: 10px 0 30px; }
+.char-card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+  padding: 24px; display: flex; gap: 18px; align-items: flex-start;
+  border-top: 4px solid var(--accent, var(--gold));
+  transition: transform .2s, box-shadow .2s;
+}
+.char-card:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(0,0,0,.08); }
+.char-avatar { flex: 0 0 110px; }
+.char-avatar svg { width: 110px; height: 110px; border-radius: 50%; background: var(--bg-deep); }
+.char-info h2 { color: var(--accent-dark); font-size: 1.3rem; letter-spacing: 2px; }
+.char-title { color: var(--gold); font-size: .9rem; margin-top: 2px; }
+.char-role { color: var(--ink-soft); font-size: .88rem; margin-top: 6px; }
+.char-tags { color: var(--ink-soft); font-size: .85rem; margin-top: 8px; line-height: 1.7; }
+.char-card blockquote {
+  margin-top: 10px; padding: 8px 12px; background: var(--bg); border-left: 3px solid var(--gold);
+  color: var(--accent-dark); font-size: .92rem; font-style: italic;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.9rem; }
+  .header-inner { flex-direction: column; }
+  .char-card { flex-direction: column; align-items: center; text-align: center; }
+  .char-card blockquote { text-align: left; }
+  .reader p { font-size: 1rem; }
+}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">少年白马·人间灯火</a>
+    <nav class="site-nav">
+        <a href="index.html">首页</a>
+        <a href="toc.html" class="active">目录</a>
+        <a href="characters.html">人物</a>
+        <a href="about.html">关于</a>
+        
+    </nav>
+  </div>
+</header>
+<main class="container reader">
+<h1 class="vol-title">尾声</h1>
+<p>很多年后，天启城的茶馆里，有个说书人，讲起了一段旧事。</p>
+<p>&quot;话说当年啊——&quot;惊堂木一拍，满堂寂静，&quot;天启城下，大雪纷飞。魔教教主叶鼎之，玄衣墨发，提剑立于阵前，身后是十万大军！他望着城楼，长笑一声，说：&#x27;洛青阳！你要我的命，得看你的剑够不够快！&#x27;说罢，纵身而起，一剑冲城！&quot;</p>
+<p>茶客们屏住呼吸。只有角落里一个正在打瞌睡的老头，被惊堂木震醒，迷迷糊糊地嘟囔了一句：&quot;哪有十万大军……最多五万。&quot;</p>
+<p>说书人没听见，继续讲：&quot;那一剑，惊天地泣鬼神！剑光如雪，一触即分！所有人都看见，那抹玄色的身影坠下城楼，坠入漫天风雪之中——魔头死了！天下太平了！&quot;</p>
+<p>&quot;可谁又知道，&quot;说书人压低了声音，&quot;那一剑，其实偏了半寸。&quot;</p>
+<p>&quot;哦？&quot;有茶客来了兴致，&quot;先生是说，他没死？&quot;</p>
+<p>说书人捋了捋胡须，笑得高深莫测：&quot;据传，叶鼎之服下了天外天的假死药，十二个时辰后气息自解。有人亲眼看见，那夜之后，有个白衣人带着一具&#x27;尸首&#x27;，打马往南而去。后来啊，有人说在姑苏城外见过他——穿着粗布衣裳，在院子里种菜，教一个小娃娃削竹剑。&quot;</p>
+<p>&quot;那后来呢？&quot;</p>
+<p>&quot;后来？&quot;说书人叹了一声，&quot;后来那小娃娃长大了，也下山闯江湖，江湖上闹出好大的动静。天外天的余党要抓他，被他哥哥护住了——他哥哥是谁？你们猜。&quot;</p>
+<p>&quot;谁？&quot;</p>
+<p>&quot;赤王，萧羽。&quot;</p>
+<p>茶客们一片哗然：&quot;赤王殿下？！&quot;</p>
+<p>&quot;可不是嘛，&quot;说书人满意地喝了口茶，&quot;赤王殿下是易文君的长子，那娃娃是易文君和叶鼎之的幼子。兄弟俩一个在朝堂，一个在江湖，一个姓萧，一个姓叶——可到底是打断骨头连着筋的亲兄弟。听说那次，赤王殿下亲自出城接弟弟，当着天外天余党的面，说了一句&#x27;他是本王的弟弟&#x27;，霸气得很呐！&quot;</p>
+<p>&quot;好！&quot;茶客们纷纷叫好。</p>
+<p>&quot;那叶鼎之呢？真活着？&quot;有人追问，&quot;没人见过他吗？&quot;</p>
+<p>&quot;这就玄了。&quot;说书人压低声音，&quot;有人说，那夜的火光里，有一柄剑从黑暗里飞出来，剑势一起，满天的火苗都矮了三分——那剑法，江湖上只有一个人会使。可那人蒙着面，谁也没看清他的脸。后来，就再也没人见过他了。&quot;</p>
+<p>&quot;依我看啊，&quot;说书人摇着扇子，笑眯眯地收尾，&quot;他大概是躲在哪儿，过他的安生日子去了。种几亩地，养几只鸡，老婆孩子热炕头——你说这样的日子，不比打打杀杀强？&quot;</p>
+<p>茶客们哄笑起来，有人信，有人不信，有人笑着摇头，只当是个故事。</p>
+<p>&quot;这说书人编得倒像那么回事。&quot;一个茶客咂咂嘴，&quot;就是不知道，那叶鼎之要是真活着，现在该多大了？&quot;</p>
+<p>&quot;怕是有六十了吧。&quot;有人算着。</p>
+<p>&quot;六十岁，还种地？&quot;</p>
+<p>&quot;怎么不能种？种地又不挑岁数。&quot;</p>
+<p>满堂大笑。笑声里，角落里一个中年人站了起来，他看起来四十上下，衣着朴素，眉目间却有一种说不清的气度，像一坛封了多年的酒，乍一看平平无奇，细看才知道是好东西。</p>
+<p>他提着一壶酒，笑着摇了摇头，也没结账，就那么晃晃悠悠地出了茶馆。</p>
+<p>说书人喊他：&quot;哎，客官，您还没给茶钱——&quot;</p>
+<p>&quot;记在我账上。&quot;中年人头也不回，&quot;我常来。&quot;</p>
+<p>&quot;您是哪位啊？&quot;</p>
+<p>&quot;种地的。&quot;</p>
+<p>说书人愣住，再抬头时，那人已经走远了。他望着那个背影，忽然觉得有点眼熟，可又想不起在哪儿见过，只好摇摇头，接着讲下一段故事。</p>
+<p>中年人走出茶馆，天启城正是黄昏，满城的灯火一盏一盏亮起来。他沿着长街走，穿过闹市，穿过城门，一直往城外走。城外的官道两旁是麦田，麦浪在晚风里起伏，远处的天边烧着一片橘红色的晚霞。</p>
+<p>他走得不快不慢，像在散步。走着走着，他忽然停下来，从怀里掏出一壶酒，晃了晃，自言自语：&quot;云哥这时候，该在教孩子削竹剑了。&quot;</p>
+<p>他笑了笑，接着走。</p>
+<p>官道的尽头，姑苏城外，有一座茅草屋。</p>
+<p>屋前种着几棵老桃树，桃花谢了，结满了青涩的小桃子。院子里的竹架上晾着几件衣裳，灶房的烟囱里，正冒着袅袅炊烟，把黄昏熏得暖洋洋的。</p>
+<p>中年人还没走到院门口，就听见里面传来一阵中气十足的吆喝：&quot;不对不对！你这剑，削得太粗了！剑要削得细，削得匀，像爹这样——&quot;</p>
+<p>&quot;爷爷，您削的这剑，能砍柴吗？&quot;</p>
+<p>&quot;砍柴？&quot;那声音一噎，&quot;我这是剑！是剑！懂吗？&quot;</p>
+<p>&quot;可您削的这剑，还没柴刀好使呢。&quot;</p>
+<p>&quot;……你这孩子，跟你爹小时候一个德性！&quot;</p>
+<p>中年人站在院门外，笑得肩膀直抖。他推开门，扬了扬手里的酒壶，朗声喊了一嗓子：&quot;云哥——酒来了！&quot;</p>
+<p>院子里，叶鼎之正蹲在地上，手把手地教一个五六岁的娃娃削竹剑。他穿着粗布短褐，袖子卷到肘弯，露出来的手臂上，依稀还看得出当年的剑茧。听见这一嗓子，他抬起头，先是一愣，随即笑骂：&quot;你还知道来？这酒，晚了一个月。&quot;</p>
+<p>&quot;路上遇见一个说书人，&quot;百里东君晃着酒壶走进来，&quot;听他讲了半个时辰你当年一剑冲城的故事，听高兴了，就晚了。&quot;</p>
+<p>&quot;又编排我。&quot;</p>
+<p>&quot;编排得可精彩了，&quot;百里东君把酒壶往石桌上一放，自己先倒了一杯，&quot;说是你当年一剑冲城，剑光如雪，惊天地泣鬼神——云哥，你当年真有那么威风？&quot;</p>
+<p>&quot;没有，&quot;叶鼎之老实地说，&quot;我当年一剑冲城，是为了让洛青阳看走眼。&quot;</p>
+<p>百里东君大笑。笑声惊动了灶房，易文君系着围裙探出头来，看见他，嗔道：&quot;东君，你又来蹭饭！&quot;</p>
+<p>&quot;嫂子，&quot;百里东君理直气壮，&quot;我带了酒！&quot;</p>
+<p>&quot;一壶酒就想换一顿饭？&quot;</p>
+<p>&quot;那……再加一壶？&quot;</p>
+<p>&quot;两壶，&quot;易文君说，&quot;今天小羽一家要来，菜得多备些。&quot;</p>
+<p>&quot;小羽要来？&quot;百里东君眼睛一亮，&quot;那更得喝两壶了！&quot;</p>
+<p>正说着，院门外传来车马声。一个玄色锦袍的中年人翻身下马，眉目清贵，正是萧羽。他身后跟着一个温婉的妇人，牵着两个孩子——大的是个少年，眉眼里有几分像他；小的还是个女娃娃，扎着两个揪揪，一进院子就撒开手，扑向那个削竹剑的娃娃：&quot;阿昭！我来啦！&quot;</p>
+<p>&quot;阿玥！&quot;两个小娃娃抱成一团，滚到地上，咯咯笑作一团。</p>
+<p>易文君从灶房出来，看见大儿子，眉眼弯弯：&quot;小羽来了。&quot;</p>
+<p>&quot;娘。&quot;萧羽快步上前，先扶住她，又低头看了看她手上的面粉，笑了，&quot;您又亲自下厨？让下人们做就是了。&quot;</p>
+<p>&quot;给自家孩子做饭，算什么下厨。&quot;易文君拍拍他的手，&quot;进去坐，你爹……你叶叔在院子里呢。&quot;</p>
+<p>萧羽点头，走进院子。叶鼎之已经站了起来，两个男人隔着院子对视了一眼，谁都没说话，只是各自点了点头。这些年，他们之间从不需要太多话——一个是她的大儿子，一个是她的丈夫，他们共享同一个人，也共享同一种默契。</p>
+<p>&quot;叶叔，&quot;萧羽从怀里掏出个油纸包，&quot;宫里新做的桂花糕，给您带了一份。&quot;</p>
+<p>叶鼎之接过来，掂了掂，忽然说：&quot;你娘最爱吃这个。&quot;</p>
+<p>&quot;我知道，&quot;萧羽笑了，&quot;所以我带了两份。&quot;</p>
+<p>院子里渐渐热闹起来。灶房里，易文君和儿媳妇并肩忙碌，一个炒菜，一个烧火，两个小娃娃在院子里追着鸡跑，少年蹲在桃树下，学着爷爷的样子削竹剑，削得歪歪扭扭，却一本正经。</p>
+<p>&quot;阿昭！&quot;少年的声音传来，&quot;你看我削的这把！&quot;</p>
+<p>叶鼎之走过去，拿起那根竹剑，翻来覆去看了看，点头：&quot;有进步。就是太粗了——剑要削得细，削得匀，像爷爷这样。&quot;</p>
+<p>&quot;爷爷，您削的这剑，真能杀人吗？&quot;</p>
+<p>叶鼎之愣了一下。他看着手里那根削得细细的竹剑，忽然想起很多年前，他也这样问过他自己：剑，是干什么用的？</p>
+<p>&quot;不杀人。&quot;叶鼎之把竹剑递还给孙子，声音温和，&quot;剑是护人的。护你奶奶，护你爹，护这座院子，护这一院子的人。&quot;</p>
+<p>少年似懂非懂地点点头，又低头去削了。</p>
+<p>院子里的石桌上，百里东君已经摆好了酒碗。他冲屋里喊：&quot;嫂子，菜好了没有！&quot;</p>
+<p>&quot;催什么催！&quot;易文君的声音从灶房传来，&quot;鸡还没炖烂呢！&quot;</p>
+<p>&quot;那就先喝两碗垫垫！&quot;</p>
+<p>&quot;你敢先喝，我就敢让你今晚睡柴房！&quot;</p>
+<p>百里东君缩了缩脖子，老老实实地把酒碗放下。叶鼎之在旁边看得直乐：&quot;三十年河东，三十年河西。&quot;</p>
+<p>&quot;云哥，&quot;百里东君感慨，&quot;你家嫂子，这脾气是越来越大了。&quot;</p>
+<p>&quot;那是你没见过她年轻的时候。&quot;叶鼎之端起酒碗，&quot;她年轻的时候，敢跟我跑出天启城，私奔到姑苏。&quot;</p>
+<p>&quot;这事儿我知道，&quot;百里东君说，&quot;你讲了八百遍了。&quot;</p>
+<p>&quot;那你再听一遍。&quot;</p>
+<p>&quot;……行，你讲。&quot;</p>
+<p>夜色漫上来，满院子的灯火亮起来。石桌摆满了菜，炖鸡、烧鱼、青菜、豆腐，还有一坛刚开封的好酒。易文君解下围裙，招呼大家落座：&quot;都来吃饭了！&quot;</p>
+<p>两个小娃娃最先跑过来，抢着往凳子上爬。少年收起竹剑，规规矩矩地坐好。萧羽替娘亲拉开椅子，易文君坐下来，环顾这一院子的人——她的丈夫，她的儿子，她的儿媳，她的孙子孙女，还有那个拎着酒壶、永远赖着不走的老朋友。</p>
+<p>她忽然觉得，这一生，值了。</p>
+<p>&quot;来，&quot;叶鼎之端起酒碗，环视众人，声音温和，&quot;都端起来。&quot;</p>
+<p>酒碗碰在一起，发出清脆的响声。月光落进碗里，像落了一碗银霜。</p>
+<p>&quot;祝什么？&quot;百里东君问。</p>
+<p>叶鼎之想了想，说：&quot;祝咱们，都好好活着。&quot;</p>
+<p>&quot;好！&quot;百里东君大笑，&quot;就冲这句，干了！&quot;</p>
+<p>满院的人一起笑起来，笑声穿过夜色，惊起树上的宿鸟，扑棱棱地飞向远方。</p>
+<p>多年以后，有人问起那一段往事，说书人又讲起天启城下的传说。讲到最后，他总爱加一句收尾的话——</p>
+<p>&quot;少年白马踏江湖，归来还是人间客。&quot;</p>
+<p>&quot;这话怎么讲？&quot;有茶客问。</p>
+<p>说书人笑了笑：&quot;就是说啊，年轻时骑最快的马，喝最烈的酒，以为能踏遍江湖。等老了才发现，最好的江湖，不在远方——在你家门口那棵老桃树下，在那一院子吵吵闹闹的灯火里。&quot;</p>
+<p>&quot;那叶鼎之呢？&quot;</p>
+<p>&quot;他啊，&quot;说书人眯起眼睛，望着茶馆外那片温柔的黄昏，&quot;他大概是这世上，最好的结局了。有人记得他，有人念着他，他活成了传说，也活成了人间。&quot;</p>
+<p>茶馆外，暮色四合。</p>
+<p>姑苏城外，茅草屋的灯火，正暖。</p>
+<nav class="pager"><a class="prev" href="卷六-9.html">← 卷六 九、归家</a><span class="next disabled"></span></nav>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p>《少年白马·人间灯火》——《少年白马醉春风》同人结局改写 · 长篇完结</p>
+    <p>本作品为读者心愿向同人改写，非原著剧情走向；人物与世界观属于《少年白马醉春风》原作（作者：周木楠）。免费分享，请勿用于商业用途。</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>卷一 天启风雪 - 少年白马·人间灯火</title>
+<style>
+/* ===== 少年白马·人间灯火 站点样式 ===== */
+:root {
+  --bg: #f7f3ec;
+  --bg-deep: #efe7da;
+  --ink: #3a3228;
+  --ink-soft: #6b5f4f;
+  --accent: #8a3b3b;
+  --accent-dark: #6e2f2f;
+  --gold: #b08d57;
+  --paper: #fffdf8;
+  --line: #e3d8c6;
+  --header-bg: #2b2620;
+  --header-ink: #f2ead9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.9;
+}
+
+.container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+/* ===== 头部导航 ===== */
+.site-header {
+  background: var(--header-bg);
+  position: sticky; top: 0; z-index: 50;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 20px; }
+.brand {
+  color: var(--header-ink); font-size: 1.25rem; font-weight: 700; letter-spacing: 2px;
+  text-decoration: none;
+}
+.site-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.site-nav a {
+  color: #c9bda6;
+  text-decoration: none; padding: 4px 12px; border-radius: 999px; font-size: .95rem;
+  transition: background .2s, color .2s;
+}
+.site-nav a:hover { background: rgba(255,255,255,.12); color: #fff; }
+.site-nav a.active { background: var(--accent); color: #fff; }
+
+/* ===== 页脚 ===== */
+.site-footer {
+  margin-top: 60px; padding: 30px 0 40px;
+  background: var(--header-bg); color: #a99d89;
+  font-size: .85rem; text-align: center; line-height: 1.8;
+}
+
+/* ===== 首页 Hero ===== */
+.hero { text-align: center; padding: 72px 20px 48px; }
+.hero h1 {
+  font-size: 2.6rem; letter-spacing: 6px; color: var(--accent-dark);
+  text-shadow: 0 1px 0 rgba(255,255,255,.6);
+}
+.hero .sub { margin-top: 10px; color: var(--gold); font-size: 1.05rem; letter-spacing: 2px; }
+.hero .desc { margin-top: 22px; color: var(--ink-soft); line-height: 2; }
+.hero-actions { margin-top: 34px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 10px 30px; border-radius: 999px; text-decoration: none;
+  font-size: 1rem; letter-spacing: 1px; transition: all .2s; border: 1px solid transparent;
+}
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-dark); }
+.btn.ghost { border-color: var(--gold); color: var(--accent-dark); }
+.btn.ghost:hover { background: var(--bg-deep); }
+
+/* ===== 通用区块 ===== */
+.page-hero { text-align: center; padding: 48px 20px 28px; }
+.page-hero h1 { font-size: 2rem; letter-spacing: 4px; color: var(--accent-dark); }
+.page-hero p { color: var(--ink-soft); margin-top: 8px; }
+.index-section { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; margin-bottom: 26px; }
+.index-section h2 { color: var(--accent-dark); font-size: 1.25rem; letter-spacing: 2px; margin-bottom: 14px; border-left: 4px solid var(--gold); padding-left: 12px; }
+.index-section p { color: var(--ink); margin-bottom: 10px; text-indent: 0; }
+.plain-list { list-style: none; }
+.plain-list li { padding: 6px 0; color: var(--ink-soft); }
+.plain-list li::before { content: "· "; color: var(--gold); }
+
+/* ===== 卷册速览 ===== */
+.vol-strip { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.vol-item {
+  width: 108px; padding: 14px 8px; text-align: center;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  transition: transform .2s, box-shadow .2s;
+}
+.vol-item:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,.08); }
+.vol-item span { display: block; color: var(--gold); font-size: .85rem; letter-spacing: 1px; }
+.vol-item p { margin-top: 6px; color: var(--accent-dark); font-weight: 700; }
+
+/* ===== 目录 ===== */
+.toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; padding: 10px 0 30px; }
+.vol-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; }
+.vol-card h2 { color: var(--accent-dark); font-size: 1.15rem; letter-spacing: 2px; margin-bottom: 12px; border-left: 4px solid var(--gold); padding-left: 10px; }
+.vol-card ul { list-style: none; }
+.vol-card li { padding: 4px 0; }
+.vol-card a { color: var(--ink); text-decoration: none; }
+.vol-card a:hover { color: var(--accent); }
+
+/* ===== 阅读页 ===== */
+.reader { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
+.vol-title { text-align: center; font-size: 2rem; letter-spacing: 6px; color: var(--accent-dark); margin: 20px 0 30px; }
+.chapter-title { text-align: center; font-size: 1.35rem; letter-spacing: 3px; color: var(--accent); margin: 34px 0 22px; }
+.reader p {
+  font-size: 1.06rem; text-indent: 2em; margin-bottom: 18px; color: var(--ink);
+}
+.divider { border: none; border-top: 1px dashed var(--gold); margin: 34px auto; width: 40%; }
+
+/* ===== 上下章 ===== */
+.pager { display: flex; justify-content: space-between; gap: 12px; margin: 48px 0 20px; }
+.pager a {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 999px;
+  padding: 8px 20px; text-decoration: none; color: var(--accent-dark); font-size: .95rem;
+  transition: all .2s; max-width: 46%;
+}
+.pager a:hover { background: var(--bg-deep); border-color: var(--gold); }
+.pager .disabled { visibility: hidden; }
+
+/* ===== 人物页 ===== */
+.char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; padding: 10px 0 30px; }
+.char-card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+  padding: 24px; display: flex; gap: 18px; align-items: flex-start;
+  border-top: 4px solid var(--accent, var(--gold));
+  transition: transform .2s, box-shadow .2s;
+}
+.char-card:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(0,0,0,.08); }
+.char-avatar { flex: 0 0 110px; }
+.char-avatar svg { width: 110px; height: 110px; border-radius: 50%; background: var(--bg-deep); }
+.char-info h2 { color: var(--accent-dark); font-size: 1.3rem; letter-spacing: 2px; }
+.char-title { color: var(--gold); font-size: .9rem; margin-top: 2px; }
+.char-role { color: var(--ink-soft); font-size: .88rem; margin-top: 6px; }
+.char-tags { color: var(--ink-soft); font-size: .85rem; margin-top: 8px; line-height: 1.7; }
+.char-card blockquote {
+  margin-top: 10px; padding: 8px 12px; background: var(--bg); border-left: 3px solid var(--gold);
+  color: var(--accent-dark); font-size: .92rem; font-style: italic;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.9rem; }
+  .header-inner { flex-direction: column; }
+  .char-card { flex-direction: column; align-items: center; text-align: center; }
+  .char-card blockquote { text-align: left; }
+  .reader p { font-size: 1rem; }
+}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">少年白马·人间灯火</a>
+    <nav class="site-nav">
+        <a href="index.html">首页</a>
+        <a href="toc.html" class="active">目录</a>
+        <a href="characters.html">人物</a>
+        <a href="about.html">关于</a>
+        
+    </nav>
+  </div>
+</header>
+<main class="container reader">
+<h1 class="vol-title">卷一 天启风雪</h1>
+<p>天启城下了一场好大的雪。</p>
+<p>易文君站在凤仪宫的廊下，看雪落在朱红的宫墙上，落成薄薄一层白。宫人捧着手炉立在身后，大气也不敢出，谁都知道宣妃娘娘近来心绪不好，连着几日不曾用膳，只对着南边发呆。</p>
+<p>南边，是千里之外的战场。</p>
+<p>她伸手去接雪，雪在掌心化成一滴凉水。她忽然想起很多年前，也是这样一个落雪的夜，她跟着叶鼎之在姑苏城外跑马，雪灌进靴子里，冻得脚趾发麻，她却笑得停不下来。那时他说：&quot;文君，等天下太平了，我们找个地方住下来，我给你种一院子的花。&quot;</p>
+<p>她信了。她真的信了。</p>
+<p>可天下从没太平过。她被接回天启那年，小无心刚学会走路，话还说不利索，扯着她的衣角喊娘亲。她蹲下来，把那小小的身子搂进怀里，眼泪落在他软软的头发上。她没有办法，萧羽在宫里，虎视眈眈的人都在看着——她若不走，萧羽活不过那年冬天。</p>
+<p>宫里的孩子，命比纸薄。</p>
+<p>&quot;娘娘，七皇子来了。&quot;宫人轻声禀报。</p>
+<p>易文君转身，看见萧羽裹着一件玄色斗篷走进来，肩头落满了雪。他今年不过十二岁，眉眼间已有了几分皇子的矜贵，只是眼睛望向她时，那点矜贵便软下来，露出孩子气的亮光。</p>
+<p>&quot;母妃。&quot;萧羽行了一礼，又急急地抬头，&quot;我听说您又没好好用膳。&quot;</p>
+<p>易文君抬手拂去他肩上的雪：&quot;这么大的雪，怎么过来了？&quot;</p>
+<p>&quot;我想来看看您。&quot;萧羽顿了顿，压低声音，&quot;我听说……前线有战报。&quot;</p>
+<p>易文君的手停了一下，随即若无其事地收回：&quot;什么战报？都是些道听途说。&quot;</p>
+<p>&quot;母妃，您别瞒我。&quot;萧羽上前一步，认真地看着她，&quot;我都十二了，不是小孩子了。叶鼎之……他带着魔教的人打过来了，是不是？&quot;</p>
+<p>易文君没说话，只是望着宫墙外的雪。萧羽也不催，就那样站着，小小一个身影，倔强地立在风雪里。</p>
+<p>良久，易文君轻声开口：&quot;小羽，你恨母妃吗？&quot;</p>
+<p>&quot;恨您什么？&quot;</p>
+<p>&quot;恨我……在你小时候离开过你。&quot;</p>
+<p>萧羽沉默了片刻，忽然笑了：&quot;我不恨。我知道您是回来救我的。父皇的妃子们，她们的孩子都活得艰难，可我有母妃在，没人敢欺负我。&quot;</p>
+<p>他说着，从怀里掏出一个油纸包，小心翼翼地打开，是一块还温着的桂花糕：&quot;我让御膳房做的，您尝尝。您不吃东西，小羽也不吃。&quot;</p>
+<p>易文君看着那块桂花糕，眼眶忽然就红了。她接过，咬了一口，桂花香在舌尖化开，甜得发苦。</p>
+<p>&quot;母妃。&quot;萧羽仰头看着她，&quot;叶鼎之……他是无心弟弟的爹爹，对不对？您想他，对不对？&quot;</p>
+<p>易文君没答，只把他揽进怀里，低声说：&quot;小羽，你只要记住，无论发生什么，母妃都会护着你。你是母妃的儿子，永远都是。&quot;</p>
+<p>萧羽在她怀里闷闷地应了一声：&quot;嗯。&quot;</p>
+<p>他不知道的是，此时千里之外，一场战事正到了最惨烈的时刻。</p>
+<hr class="divider">
+<p>天启城下，两军对峙。</p>
+<p>叶鼎之立在阵前，玄衣墨发，身后是漫天风雪。他握剑的手很稳，稳得不像一个连日苦战、已三日未合眼的人。他的对面，是天启城那巍峨的城门，是城楼上密密麻麻的甲士，是洛青阳背负长剑、立于城头的身影。</p>
+<p>&quot;叶鼎之，&quot;洛青阳的声音穿过风雪传来，&quot;你败了。降吧。&quot;</p>
+<p>叶鼎之没有说话，他只是抬头，望向城楼之上——那里本该站着一个人。他这一生，从姑苏城外的初遇，到天外天的五年相守，到如今兵临城下，他所求的从来不是天下，只是一个她。</p>
+<p>可他没能守住她。</p>
+<p>他忽然笑了，笑得很轻，风雪卷着他玄色的衣袍，猎猎作响。他想起那天在姑苏，她怀里抱着刚出生的无心，眉眼弯弯地问他：&quot;鼎之，你说这孩子像谁？&quot;</p>
+<p>他说：&quot;像你。&quot;</p>
+<p>她笑了：&quot;胡说，明明是像你。&quot;</p>
+<p>那天的阳光很好，好得他以为那样的日子能过一辈子。</p>
+<p>&quot;鼎之！&quot;身后传来百里东君的声音，带着急切，&quot;你疯了！快退！&quot;</p>
+<p>叶鼎之没回头。他提剑，指向前方，声音却异常平静：&quot;东君，替我照顾好文君，照顾好无心。&quot;</p>
+<p>&quot;你放什么屁！&quot;百里东君策马上前，一把抓住他的手腕，&quot;要走一起走！你叶鼎之什么时候学会说这种丧气话了？&quot;</p>
+<p>叶鼎之看着他，眼神里有百里东君读不懂的东西。他忽然低声说：&quot;东君，你信我吗？&quot;</p>
+<p>百里东君一愣：&quot;什么？&quot;</p>
+<p>&quot;你信我，就往后退三步。&quot;</p>
+<p>百里东君盯着他看了很久，久到风雪都快把两个人埋了，他忽然松了手，退了。他信他。他们从少年时就在一起，叶鼎之从不曾说一句没用的话。</p>
+<p>&quot;好。&quot;叶鼎之低低地笑了一声，随即，他的声音陡然拔高，穿过风雪，响彻整个战场，&quot;洛青阳！你说我败了，我认！但你要我的命，得看你的剑够不够快！&quot;</p>
+<p>话音未落，他已纵身而起，玄色的身影如一只扑火的蝶，直直冲向城楼。</p>
+<p>洛青阳瞳孔一缩。他见过叶鼎之的剑，见过他绝境中的狠厉，却从未见过他这样的眼神——那不是一个赴死之人的眼神，那是一个在赌的人的眼神。</p>
+<p>剑光如雪，一触即分。</p>
+<p>所有人都看见，那抹玄色的身影在剑光交错中顿了一瞬，然后，如同断了线的纸鸢，直直地坠下城楼，坠入漫天风雪之中。</p>
+<p>天地间一片死寂。</p>
+<p>随即，震天的欢呼从城楼上响起：&quot;魔头死了！叶鼎之死了！&quot;</p>
+<p>百里东君站在原地，一动不动。雪落在他的睫毛上，又化开，顺着脸颊淌下来，分不清是雪水还是别的什么。他握着缰绳的手指节发白，喉咙里堵着一句话，却怎么也喊不出来。</p>
+<p>他想起很多年前，少年时，叶鼎之骑在马上，笑着对他说：&quot;东君，江湖这么大，我们一起去看看。&quot;</p>
+<p>他说：&quot;好。&quot;</p>
+<p>他们看了半辈子江湖，到头来，他把他的云哥看丢了。</p>
+<p>&quot;叶鼎之……&quot;百里东君低低地念着这个名字，声音哑得不成样子，&quot;你他娘的……骗我。&quot;</p>
+<p>他说完，忽然勒转马头，疯了似的打马往南奔去。身后，有人喊他，有人追他，他全都不管了。雪越下越大，天启城渐渐被抛在身后，天地间只剩下他一人一骑，和一整个无声的冬天。</p>
+<hr class="divider">
+<p>百里东君是在三日后找到叶鼎之的。</p>
+<p>那天他路过一个无名小村，一个满脸风霜的老猎户拦住他：&quot;这位公子，前头山坳里躺着个活人，还有气，你要不要去看看？&quot;</p>
+<p>百里东君的心猛地跳了一下。他几乎是跌下马的，踉跄着冲进山坳，看见一个浑身是血的人靠在老树下，玄色的衣袍已经看不出原本的颜色，脸上全是血污，但那双眼睛——那双眼睛还睁着，看着他，忽然弯了弯，露出一个极轻极淡的笑。</p>
+<p>&quot;东君，&quot;叶鼎之的声音哑得像破锣，却带着活气，&quot;我就知道……你能找到我。&quot;</p>
+<p>百里东君站在雪地里，看着他，忽然鼻子一酸，骂了一声：&quot;你他娘的……&quot;他蹲下去，把叶鼎之扶起来，声音抖得厉害，&quot;你这个骗子。你怎么敢。你怎么敢骗我。&quot;</p>
+<p>叶鼎之咳了两声，咳出一口血，却还在笑：&quot;不骗过洛青阳……怎么骗过天下人？不骗过天下人……我拿什么回去见她？&quot;</p>
+<p>百里东君愣了一下，随即明白了什么，瞪大了眼睛：&quot;你……你早就……&quot;</p>
+<p>&quot;天外天有种药，服下后气息断绝，如死人一般，十二个时辰后自解。&quot;叶鼎之低声道，&quot;我求了忘忧大师三日，才求来这一颗。城楼上的剑，我偏了半寸，洛青阳被雪晃了眼，没看清。&quot;</p>
+<p>百里东君盯着他，半晌，忽然大笑起来，笑得眼泪都出来了：&quot;好！好一个叶鼎之！好一个假死脱身！你连我都骗！&quot;</p>
+<p>&quot;不骗你，&quot;叶鼎之轻轻地说，&quot;你怎么演得那么真？&quot;</p>
+<p>百里东君的笑声戛然而止。他这才明白，那天城楼下，叶鼎之那句&quot;你信我，就往后退三步&quot;，那句&quot;替我照顾好文君，照顾好无心&quot;，都是在为今日做局。他让他退，是怕他扑上来坏了他的假死；他托付妻儿，是为了让天下人都以为他真死了。</p>
+<p>&quot;云哥，&quot;百里东君的声音软下来，像少年时那样唤他，&quot;你这一局，赌得也太大了。&quot;</p>
+<p>&quot;不大。&quot;叶鼎之靠着树干，望着被风雪洗过的天，声音很轻，&quot;为了她，赌上这条命，值。&quot;</p>
+<p>百里东君把他扶上马背，自己也翻身上马，将他圈在身前，策马往南行。风雪渐歇，天边露出一线青白的光。</p>
+<p>&quot;云哥，&quot;百里东君问，&quot;去哪？&quot;</p>
+<p>&quot;回姑苏。&quot;叶鼎之的声音从身后传来，带着一点极淡的笑意，&quot;我们的茅草屋，还在吗？&quot;</p>
+<p>&quot;在。&quot;百里东君说，&quot;我年年都替你回去修屋顶，那屋子，比我自己的宅子还结实。&quot;</p>
+<p>叶鼎之没再说话。风雪里，两骑并行，往南而去。身后是渐渐远去的天启城，是满城的灯火，是那一段再也回不去的少年岁月。</p>
+<p>前方，是姑苏城外的一座茅草屋，是冬去春来，是一整个还来得及的人生。</p>
+<nav class="pager"><span class="prev disabled"></span><a class="next" href="卷二.html">卷二 死里求生 →</a></nav>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p>《少年白马·人间灯火》——《少年白马醉春风》同人结局改写 · 长篇完结</p>
+    <p>本作品为读者心愿向同人改写，非原著剧情走向；人物与世界观属于《少年白马醉春风》原作（作者：周木楠）。免费分享，请勿用于商业用途。</p>
+  </div>
+</footer>
+</body>
+</html>

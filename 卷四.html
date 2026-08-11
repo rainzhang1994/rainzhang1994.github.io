@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>卷四 宫墙内外 - 少年白马·人间灯火</title>
+<style>
+/* ===== 少年白马·人间灯火 站点样式 ===== */
+:root {
+  --bg: #f7f3ec;
+  --bg-deep: #efe7da;
+  --ink: #3a3228;
+  --ink-soft: #6b5f4f;
+  --accent: #8a3b3b;
+  --accent-dark: #6e2f2f;
+  --gold: #b08d57;
+  --paper: #fffdf8;
+  --line: #e3d8c6;
+  --header-bg: #2b2620;
+  --header-ink: #f2ead9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.9;
+}
+
+.container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+/* ===== 头部导航 ===== */
+.site-header {
+  background: var(--header-bg);
+  position: sticky; top: 0; z-index: 50;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 20px; }
+.brand {
+  color: var(--header-ink); font-size: 1.25rem; font-weight: 700; letter-spacing: 2px;
+  text-decoration: none;
+}
+.site-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.site-nav a {
+  color: #c9bda6;
+  text-decoration: none; padding: 4px 12px; border-radius: 999px; font-size: .95rem;
+  transition: background .2s, color .2s;
+}
+.site-nav a:hover { background: rgba(255,255,255,.12); color: #fff; }
+.site-nav a.active { background: var(--accent); color: #fff; }
+
+/* ===== 页脚 ===== */
+.site-footer {
+  margin-top: 60px; padding: 30px 0 40px;
+  background: var(--header-bg); color: #a99d89;
+  font-size: .85rem; text-align: center; line-height: 1.8;
+}
+
+/* ===== 首页 Hero ===== */
+.hero { text-align: center; padding: 72px 20px 48px; }
+.hero h1 {
+  font-size: 2.6rem; letter-spacing: 6px; color: var(--accent-dark);
+  text-shadow: 0 1px 0 rgba(255,255,255,.6);
+}
+.hero .sub { margin-top: 10px; color: var(--gold); font-size: 1.05rem; letter-spacing: 2px; }
+.hero .desc { margin-top: 22px; color: var(--ink-soft); line-height: 2; }
+.hero-actions { margin-top: 34px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 10px 30px; border-radius: 999px; text-decoration: none;
+  font-size: 1rem; letter-spacing: 1px; transition: all .2s; border: 1px solid transparent;
+}
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-dark); }
+.btn.ghost { border-color: var(--gold); color: var(--accent-dark); }
+.btn.ghost:hover { background: var(--bg-deep); }
+
+/* ===== 通用区块 ===== */
+.page-hero { text-align: center; padding: 48px 20px 28px; }
+.page-hero h1 { font-size: 2rem; letter-spacing: 4px; color: var(--accent-dark); }
+.page-hero p { color: var(--ink-soft); margin-top: 8px; }
+.index-section { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; margin-bottom: 26px; }
+.index-section h2 { color: var(--accent-dark); font-size: 1.25rem; letter-spacing: 2px; margin-bottom: 14px; border-left: 4px solid var(--gold); padding-left: 12px; }
+.index-section p { color: var(--ink); margin-bottom: 10px; text-indent: 0; }
+.plain-list { list-style: none; }
+.plain-list li { padding: 6px 0; color: var(--ink-soft); }
+.plain-list li::before { content: "· "; color: var(--gold); }
+
+/* ===== 卷册速览 ===== */
+.vol-strip { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.vol-item {
+  width: 108px; padding: 14px 8px; text-align: center;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  transition: transform .2s, box-shadow .2s;
+}
+.vol-item:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,.08); }
+.vol-item span { display: block; color: var(--gold); font-size: .85rem; letter-spacing: 1px; }
+.vol-item p { margin-top: 6px; color: var(--accent-dark); font-weight: 700; }
+
+/* ===== 目录 ===== */
+.toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; padding: 10px 0 30px; }
+.vol-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; }
+.vol-card h2 { color: var(--accent-dark); font-size: 1.15rem; letter-spacing: 2px; margin-bottom: 12px; border-left: 4px solid var(--gold); padding-left: 10px; }
+.vol-card ul { list-style: none; }
+.vol-card li { padding: 4px 0; }
+.vol-card a { color: var(--ink); text-decoration: none; }
+.vol-card a:hover { color: var(--accent); }
+
+/* ===== 阅读页 ===== */
+.reader { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
+.vol-title { text-align: center; font-size: 2rem; letter-spacing: 6px; color: var(--accent-dark); margin: 20px 0 30px; }
+.chapter-title { text-align: center; font-size: 1.35rem; letter-spacing: 3px; color: var(--accent); margin: 34px 0 22px; }
+.reader p {
+  font-size: 1.06rem; text-indent: 2em; margin-bottom: 18px; color: var(--ink);
+}
+.divider { border: none; border-top: 1px dashed var(--gold); margin: 34px auto; width: 40%; }
+
+/* ===== 上下章 ===== */
+.pager { display: flex; justify-content: space-between; gap: 12px; margin: 48px 0 20px; }
+.pager a {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 999px;
+  padding: 8px 20px; text-decoration: none; color: var(--accent-dark); font-size: .95rem;
+  transition: all .2s; max-width: 46%;
+}
+.pager a:hover { background: var(--bg-deep); border-color: var(--gold); }
+.pager .disabled { visibility: hidden; }
+
+/* ===== 人物页 ===== */
+.char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; padding: 10px 0 30px; }
+.char-card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+  padding: 24px; display: flex; gap: 18px; align-items: flex-start;
+  border-top: 4px solid var(--accent, var(--gold));
+  transition: transform .2s, box-shadow .2s;
+}
+.char-card:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(0,0,0,.08); }
+.char-avatar { flex: 0 0 110px; }
+.char-avatar svg { width: 110px; height: 110px; border-radius: 50%; background: var(--bg-deep); }
+.char-info h2 { color: var(--accent-dark); font-size: 1.3rem; letter-spacing: 2px; }
+.char-title { color: var(--gold); font-size: .9rem; margin-top: 2px; }
+.char-role { color: var(--ink-soft); font-size: .88rem; margin-top: 6px; }
+.char-tags { color: var(--ink-soft); font-size: .85rem; margin-top: 8px; line-height: 1.7; }
+.char-card blockquote {
+  margin-top: 10px; padding: 8px 12px; background: var(--bg); border-left: 3px solid var(--gold);
+  color: var(--accent-dark); font-size: .92rem; font-style: italic;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.9rem; }
+  .header-inner { flex-direction: column; }
+  .char-card { flex-direction: column; align-items: center; text-align: center; }
+  .char-card blockquote { text-align: left; }
+  .reader p { font-size: 1rem; }
+}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">少年白马·人间灯火</a>
+    <nav class="site-nav">
+        <a href="index.html">首页</a>
+        <a href="toc.html" class="active">目录</a>
+        <a href="characters.html">人物</a>
+        <a href="about.html">关于</a>
+        
+    </nav>
+  </div>
+</header>
+<main class="container reader">
+<h1 class="vol-title">卷四 宫墙内外</h1>
+<p>天启的春天来得迟，宫墙根下那几株老梅却先开了。</p>
+<p>易文君隔三差五便要进宫一趟。她如今不住在宫里了，就住在姑苏城外，赶路进宫得走上一日一夜，可她不嫌远。宫人早早地在宫门口候着，见她来了，远远便迎上去：&quot;娘娘，七皇子一早就念叨您了。&quot;</p>
+<p>她笑：&quot;又念叨什么？&quot;</p>
+<p>&quot;说您上回带来的梅子糖，比御膳房的甜。&quot;</p>
+<p>易文君提着一个食盒往凤仪宫走，一路上脚步轻快。她如今不比从前，从前她是困在宫里的宣妃，如今她是个来探亲的娘亲，走起路来都带着风。</p>
+<p>凤仪宫廊下，萧羽果然已经站在那儿等了。十二三岁的少年，身量抽条似的长，眉目间已经看得出日后矜贵风流的样子，只是那双眼睛一望见她，就露出孩子气的亮光。</p>
+<p>&quot;母妃。&quot;他迎上来，先规规矩矩行了个礼，又忍不住去够她手里的食盒，&quot;您带什么了？&quot;</p>
+<p>&quot;急什么。&quot;易文君抬手给他理了理歪了的发冠，&quot;一见面就惦记吃的，没规矩。&quot;</p>
+<p>萧羽嘿嘿一笑，跟在母亲身后进了屋，看她一样一样往外摆：梅子糖、桂花糕、一坛自家酿的甜酒，还有一套新做的春衫，青竹色的料子，针脚细密。</p>
+<p>&quot;您又给我做衣裳。&quot;萧羽摸那料子，眼睛弯起来，&quot;上回那件还没穿旧呢。&quot;</p>
+<p>&quot;长个子呢，旧了就不合身了。&quot;易文君拿衣裳在他身上比了比，&quot;嗯，肩宽了，是个大孩子了。&quot;</p>
+<p>萧羽任她摆弄，忽然说：&quot;母妃，您这回能待多久？&quot;</p>
+<p>易文君的手顿了顿：&quot;天黑前得走。&quot;</p>
+<p>&quot;哦。&quot;萧羽应了一声，声音低了半截，又很快振作起来，&quot;那我让人把晚膳早些备好，您吃了再走。&quot;</p>
+<p>&quot;好。&quot;</p>
+<p>母子俩有一搭没一搭地说话。萧羽说宫里的功课，说新来的太傅古板得紧，说父皇最近赏了他一套文房四宝，说三哥又跟谁打架被罚了。易文君听着，笑着，偶尔插一句嘴。她看着萧羽说话时眉飞色舞的样子，心里软成一片——这孩子，什么都好，就是太会藏心事了。他说的都是开心的事，可那双眼睛底下的东西，她这个做娘的看得分明。</p>
+<p>&quot;小羽。&quot;她忽然唤他。</p>
+<p>&quot;嗯？&quot;</p>
+<p>&quot;你想不想……出去看看？&quot;</p>
+<p>萧羽愣了一下。他知道母妃说的&quot;出去&quot;是什么意思——出了这道宫墙，外面有山有水，有自由的风。他低着头想了好一会儿，才轻声说：&quot;想。可我是皇子。&quot;</p>
+<p>&quot;皇子也是人。&quot;易文君说，&quot;你父皇又不是不让你出门。&quot;</p>
+<p>&quot;父皇是让我出门。&quot;萧羽抿了抿嘴，&quot;可他说……说&#x27;殿下出宫，需得护卫随行，不可逾矩&#x27;。我上回想去西市看看，后头跟了二十个带刀的，把卖糖人的老伯都吓跑了。&quot;</p>
+<p>易文君笑得前仰后合。萧羽见她笑，自己也笑了，笑着笑着，忽然问了一句：&quot;母妃，您在外头……住得好吗？&quot;</p>
+<p>&quot;好。&quot;</p>
+<p>&quot;那……&quot;萧羽的声音低下去，像在斟酌什么，&quot;您在外头，是不是还有个家？&quot;</p>
+<p>易文君的笑停住了。</p>
+<p>萧羽说完这句就后悔了，低着头，手指绞着衣角，耳朵尖红了一片。他等了一会儿，没等到母亲开口，又急急地补了一句：&quot;我就是……我就是问问。您别多想。&quot;</p>
+<p>&quot;小羽。&quot;易文君叫他。</p>
+<p>&quot;嗯。&quot;</p>
+<p>&quot;母妃在宫外，是有一个家。&quot;易文君的声音很轻，却很稳，&quot;那里有你叶叔叔，还有……你弟弟。&quot;</p>
+<p>萧羽的睫毛颤了颤：&quot;弟弟……&quot;</p>
+<p>&quot;他叫无心，今年四岁了。&quot;易文君说到无心，眉眼都软下来，&quot;会跑会跳了，整天缠着他爹要学剑，话还说不利索，脾气倒大得很。&quot;</p>
+<p>萧羽听着，没说话。他想象不出&quot;弟弟&quot;是什么样子。他在这深宫里长大，见过同父的兄弟，没见过同母的弟弟。母妃提起那个孩子时，眼睛里的光是他从没见过的。</p>
+<p>他忽然有点不是滋味。</p>
+<p>&quot;母妃，&quot;他说，&quot;您是不是……更喜欢他？&quot;</p>
+<p>话一出口他自己先愣了，恨不得咬掉自己的舌头。易文君也愣了，随即噗嗤一声笑出来：&quot;你呀，这么大个人了，还跟四岁的娃娃吃醋？&quot;</p>
+<p>&quot;我没有！&quot;萧羽急道，脸涨得通红，&quot;我就是……我就是问问！&quot;</p>
+<p>&quot;好好好，问问。&quot;易文君忍着笑，&quot;那小羽殿下，要不要亲眼去看看你弟弟？&quot;</p>
+<p>萧羽猛地抬头：&quot;可以吗？&quot;</p>
+<p>&quot;你父皇那边，母妃去说。&quot;</p>
+<p>萧羽眼睛一下子亮了，又强压着兴奋，故作老成地咳了一声：&quot;那……那本殿下就勉为其难，去视察视察。&quot;</p>
+<p>&quot;德行。&quot;易文君笑着戳他额头。</p>
+<p>夜里，易文君走的时候，萧羽送到宫门口，小小一个人影站在灯笼底下，一直看到马车拐过街角。</p>
+<p>&quot;娘娘，&quot;车夫轻声问，&quot;七皇子方才说，让您下回来……带上弟弟。&quot;</p>
+<p>易文君靠在车壁上，笑了一下：&quot;这孩子。&quot;</p>
+<p>马车辘辘往南行，身后宫门缓缓合上。宫墙内，萧羽站在灯火里，忽然觉得，这个春天好像也没有那么长了。</p>
+<hr class="divider">
+<p>隔了半月，易文君再进宫时，真带了一个孩子来。</p>
+<p>那孩子小小一团，穿着件虎头鞋，头发扎成两个小揪揪，被易文君牵着，怯生生地躲在她裙后，又忍不住好奇地探出半个脑袋，黑葡萄似的眼睛滴溜溜地转。</p>
+<p>萧羽站在凤仪宫门口，看着那个小小的身影，忽然有点手足无措。</p>
+<p>&quot;无心，&quot;易文君蹲下来，柔声说，&quot;叫哥哥。&quot;</p>
+<p>无心仰头看看母亲，又看看门口那个高高的少年，奶声奶气地开口：&quot;哥哥。&quot;</p>
+<p>就两个字，萧羽的心忽然就软了。他蹲下来，跟那孩子平视，一时竟不知道说什么好，憋了半天，从怀里掏出一块梅子糖：&quot;吃……吃糖吗？&quot;</p>
+<p>无心看了看糖，又看了看他，忽然咧嘴笑了，露出几颗小米牙：&quot;谢谢哥哥！&quot;说完啪嗒啪嗒跑过来，一把抱住萧羽的脖子，还拿小脸蹭了蹭他的肩膀。</p>
+<p>萧羽僵在原地，手都不知道往哪儿放。他长这么大，从没被人这么抱过——宫里的人见了他都行礼，没有谁会扑上来抱他。可这个小不点，第一次见面就敢抱他，还蹭他。</p>
+<p>&quot;他……他不怕生。&quot;萧羽磕磕巴巴地说。</p>
+<p>&quot;他自来熟。&quot;易文君笑着摇头，&quot;随他爹。&quot;</p>
+<p>无心已经挂在萧羽身上不肯下来了，一会儿摸摸他的发冠：&quot;哥哥的帽子好看！&quot;一会儿扯扯他的衣带：&quot;哥哥的衣裳会发光！&quot;萧羽被他闹得没法，只好托着他，任他在自己怀里折腾，嘴角却不自觉地翘起来。</p>
+<p>那天下午，萧羽带着无心在凤仪宫的小花园里玩。无心对什么都新鲜，追着一只蝴蝶跑，摔了个屁股蹲也不哭，爬起来继续追。萧羽怕他摔着，寸步不离地跟着，嘴里&quot;小心&quot;&quot;慢点&quot;喊个不停，比伺候他的宫人还上心。</p>
+<p>&quot;哥哥！&quot;无心忽然指着一棵树，&quot;树上有鸟！&quot;</p>
+<p>&quot;那是麻雀。&quot;萧羽仰头看了看，&quot;你想看？我抱你看。&quot;</p>
+<p>他把无心举起来，举过头顶。无心咯咯笑着，伸手去够树枝，惊起几只麻雀扑棱棱飞走。无心笑得更大声了：&quot;哥哥好高！哥哥好厉害！&quot;</p>
+<p>萧羽被他夸得脸红，心里却甜丝丝的。他忽然想，原来有个弟弟是这种感觉——有人依赖他，有人喊他哥哥，有人把他的怀抱当成最安全的地方。</p>
+<p>&quot;母妃，&quot;晚上，萧羽送易文君和无心出宫，站在宫门口，忽然说，&quot;下回……还带他来。&quot;</p>
+<p>&quot;好。&quot;易文君应道。</p>
+<p>无心被母亲抱在怀里，已经困得直打瞌睡，迷迷糊糊听见了，又睁开眼，朝萧羽挥了挥小拳头：&quot;哥哥再见！哥哥……下回来玩！&quot;</p>
+<p>萧羽站在宫墙下，看着马车远去，夜风把他的衣角吹起来。他忽然觉得，那道他从小看到大的宫墙，好像也没有那么高不可攀了。</p>
+<hr class="divider">
+<p>可萧羽还是想亲眼去看看。</p>
+<p>母妃说的那个家，那个茅草屋，那个叶叔叔，那些他想不出来到底是什么样子的日子。他想了整整一个月，终于在一个月朗星稀的夜里，换了一身灰扑扑的衣裳，翻过了那道他从小看到大的宫墙。</p>
+<p>宫墙比他想象的好翻。他练过武，身手还算利落，踩着墙根的砖缝就翻了上去，又顺着墙外的老槐树滑下来，稳稳落地。</p>
+<p>&quot;呼——&quot;他拍了拍手上的灰，回头看了一眼巍峨的宫城，心里忽然涌起一股说不出的快意。</p>
+<p>他顺着官道一路往南，走了大半夜，又搭了一辆往姑苏去的牛车，天亮时，终于看见了那座茅草屋。</p>
+<p>那屋子比他想象的小，屋顶上还盖着新修的茅草，门口种着一大片青菜，院角搭了个鸡棚，几只母鸡正咯咯地啄食。院门虚掩着，一个穿粗布衣裳的男人正蹲在菜地边，给菜苗浇水。那男人背影挺拔，举手投足间有一种说不出的从容——萧羽见过很多武将，见过很多江湖人，可没有一个人是这样的。</p>
+<p>他站在院门外，一时竟不敢出声。</p>
+<p>&quot;站门口做什么？&quot;那男人头也没回，声音却带着笑意，&quot;进来坐。&quot;</p>
+<p>萧羽吓了一跳：&quot;您……您怎么知道有人？&quot;</p>
+<p>&quot;脚步声太响了。&quot;叶鼎之回过头来，看了他一眼。那一眼并不凌厉，却让萧羽整个人都僵住了——他见过父皇，见过宫里的太傅，见过满朝的文武，可他从没见过这样的眼睛。那眼睛里好像藏着一整个江湖，又好像什么都没有，只余一片安静。</p>
+<p>&quot;你是……&quot;叶鼎之的目光在他脸上停了一瞬，忽然就明白了。那眉眼，那轮廓——他太熟悉了。他低声道：&quot;是小羽？&quot;</p>
+<p>萧羽的脸一下子涨红了，他没想到自己乔装打扮连夜赶路，人家一眼就认了出来：&quot;您……您怎么知道是我？&quot;</p>
+<p>&quot;你长得像你娘。&quot;叶鼎之说，声音很轻，&quot;进来吧，你娘带着无心去河边洗衣裳了，一会儿就回。&quot;</p>
+<p>萧羽犹豫了一下，还是跨进了院门。院里的东西都很旧，却收拾得干干净净：屋檐下晾着一排萝卜干，灶台上温着一锅粥，墙角立着一把削了一半的竹剑，剑柄上还缠着五颜六色的布条。</p>
+<p>&quot;那是给无心削的。&quot;叶鼎之见他在看，解释道，&quot;这小子成天闹着要学剑，我给他削了把小的，他嫌不好看，自己缠的花布条。&quot;</p>
+<p>萧羽蹲下去，摸了摸那把竹剑，想象着一个四岁的小娃娃抱着缠满花布条的竹剑到处跑的样子，忍不住笑了一下。</p>
+<p>&quot;你来的正好，&quot;叶鼎之说着，往灶台那边走，&quot;粥要凉了，先吃碗粥。&quot;</p>
+<p>&quot;我……我不饿。&quot;萧羽说。</p>
+<p>&quot;赶了一夜的路，哪有不饿的。&quot;叶鼎之不由分说给他盛了一碗，&quot;坐下吃。&quot;</p>
+<p>萧羽捧着那碗热粥，坐在院子里的矮凳上，心里忽然觉得怪怪的——他堂堂皇子，在这间茅草屋里，被一个他本该恨之入骨的人，塞了一碗热粥。</p>
+<p>他低头喝了一口，粥熬得浓稠，米香扑鼻，还放了几粒红枣。</p>
+<p>&quot;这是……我娘熬的？&quot;他问。</p>
+<p>&quot;嗯。&quot;叶鼎之也在旁边坐下，慢悠悠地喝自己的粥，&quot;你娘手艺好，我熬的粥她嫌难喝。&quot;</p>
+<p>&quot;那您还熬？&quot;</p>
+<p>&quot;她嫌归她嫌，我熬归我熬。&quot;叶鼎之说，&quot;总得有人把粥熬上。&quot;</p>
+<p>萧羽没说话，低头又喝了一口。他忽然发现，这碗粥比他想象的好喝多了。</p>
+<p>远处传来一阵笑声，一个清脆的童音由远及近：&quot;爹！爹！你看我抓的虾！&quot;</p>
+<p>萧羽抬头，看见一个光着脚丫的小娃娃，抱着一只破陶罐，连蹦带跳地跑进院子，裤腿卷得老高，裤脚上全是泥。他身后跟着易文君，手里拎着一篮子刚洗好的衣裳，看见萧羽，愣了一下，随即笑了：&quot;小羽？你怎么来了？&quot;</p>
+<p>萧羽张了张嘴，还没想好怎么解释自己偷溜出宫的事，无心已经先看见了他。</p>
+<p>&quot;哥哥！&quot;无心丢下陶罐，啪嗒啪嗒跑过来，一头扎进他怀里，&quot;哥哥来啦！哥哥看，我抓的虾！&quot;</p>
+<p>他献宝似的举起那只破陶罐，里面果然有几只小虾，还活蹦乱跳的。萧羽被那孩子撞得往后仰了一下，又忍不住笑了：&quot;你这么小，还敢下水抓虾？&quot;</p>
+<p>&quot;我爹教的！&quot;无心骄傲地挺起小胸脯，&quot;我爹说，男娃娃要胆大！&quot;</p>
+<p>&quot;你爹还说你胆大呢，&quot;易文君走过来，笑着摇头，&quot;也不知是谁，昨儿看见只蛤蟆就吓得往我怀里钻。&quot;</p>
+<p>&quot;那是……那是蛤蟆太丑了！&quot;无心涨红了脸，&quot;虾多好看！哥哥你看，虾好不好看？&quot;</p>
+<p>&quot;好看好看。&quot;萧羽看着那几只小虾，又看看无心亮晶晶的眼睛，忽然觉得心里那点说不清道不明的东西，一下子全化开了。</p>
+<p>那天下午，萧羽在茅草屋里待了一整天。无心黏他黏得紧，走到哪儿都要拉着他，一会儿让他看自己的竹剑，一会儿让他陪自己喂鸡，一会儿又拉着他去河边看虾。萧羽被他牵着满院子跑，跑得满头是汗，却觉得前所未有的快活。</p>
+<p>&quot;哥哥，&quot;傍晚，无心坐在他腿上，仰着小脸问，&quot;你明天还来吗？&quot;</p>
+<p>&quot;明天……&quot;萧羽想了想，&quot;明天我得回宫。&quot;</p>
+<p>&quot;那后天呢？&quot;</p>
+<p>&quot;后天……也回宫。&quot;</p>
+<p>无心的小脸垮下来，瘪着嘴，眼圈都红了：&quot;那……那哥哥什么时候再来？&quot;</p>
+<p>萧羽看着那张皱成一团的小脸，心里软得一塌糊涂，脱口而出：&quot;我以后常来。我跟你娘说好了，隔三差五就来看你。&quot;</p>
+<p>&quot;拉钩！&quot;无心伸出小指头。</p>
+<p>&quot;拉钩。&quot;萧羽也伸出小指头，勾住他的，&quot;拉钩上吊，一百年不许变。&quot;</p>
+<p>无心这才重新笑起来，露出几颗小米牙，凑到他脸上&quot;吧唧&quot;亲了一口：&quot;哥哥最好了！&quot;</p>
+<p>萧羽愣在那里，脸上还留着那孩子湿乎乎的口水印，半晌，他低头，把脸埋进无心软软的头发里，闷声笑了。</p>
+<p>他忽然想，原来有弟弟是这样的。原来被人牵挂是这样的。原来宫墙外面，是这样的。</p>
+<p>回宫的路上，天已经全黑了。萧羽骑着一匹跟叶鼎之借来的老马，慢悠悠地往天启走，心里还在想着那个光脚丫抓虾的小娃娃。</p>
+<p>他骑到城门外时，忽然勒住了马。</p>
+<p>城门口，停着一顶不起眼的青布小轿。轿帘掀开一角，露出一张他再熟悉不过的脸——萧若瑾。</p>
+<p>&quot;父皇……&quot;萧羽的心猛地一沉，翻身下马，跪了下去，&quot;儿臣……儿臣知罪。&quot;</p>
+<p>萧若瑾没有发怒。他只是看着跪在面前的少年，看了很久，才淡淡开口：&quot;去了？&quot;</p>
+<p>&quot;……去了。&quot;</p>
+<p>&quot;看见你弟弟了？&quot;</p>
+<p>萧羽的身子僵了一下，还是老实回答：&quot;……看见了。&quot;</p>
+<p>萧若瑾沉默了片刻，忽然说：&quot;起来吧。地上凉。&quot;</p>
+<p>萧羽愣愣地站起来，被父皇示意上了轿。轿子里，父子俩谁都没说话。萧羽低着头，心里七上八下——他偷溜出宫，这是多大的罪过，他想都不敢想。</p>
+<p>&quot;小羽。&quot;萧若瑾忽然开口。</p>
+<p>&quot;儿臣在。&quot;</p>
+<p>&quot;你弟弟……&quot;萧若瑾的声音顿了一下，&quot;像你吗？&quot;</p>
+<p>萧羽想了想，小声说：&quot;不像。他像他爹，也像娘。笑起来的时候，特别像娘。&quot;</p>
+<p>萧若瑾&quot;嗯&quot;了一声，便不再说话了。萧羽偷偷抬眼去看他，看见父皇侧着脸，望着轿窗外黑沉沉的夜色，神情在灯火明灭间，看不分明。</p>
+<p>那天晚上，萧羽回到宫里，翻来覆去睡不着。他不知道父皇会怎么罚他，也不知道明天一早会有什么旨意下来。</p>
+<p>可等了一夜，什么也没等到。</p>
+<p>第二天，第三天，一切如常。父皇既没有罚他，也没有提起这件事，仿佛那个夜里城门口的一问一答，从没有发生过。</p>
+<p>只是萧羽再想出宫时，宫门守卫看见他，都像瞎了一样，一个个抬头望天，假装什么都没看见。</p>
+<p>萧羽懂了。</p>
+<p>这是父皇默许了。</p>
+<p>他把这个消息压在心底，等下次见到母妃时，才悄悄告诉她：&quot;母妃，父皇他……好像知道。&quot;</p>
+<p>易文君愣了一下，随即轻轻笑了：&quot;他知道。他一直都知道。&quot;</p>
+<p>&quot;那……&quot;</p>
+<p>&quot;他不说破，就是答应了。&quot;易文君望着宫墙外的那一方天，声音很轻，&quot;小羽，你父皇这个人，心里装的东西太多。他能做到这一步，已经很难了。&quot;</p>
+<p>萧羽似懂非懂地点点头。他忽然觉得，那道宫墙，好像也不是那么冰冷无情了。</p>
+<hr class="divider">
+<p>那年深秋的一个夜里，叶鼎之送易文君回宫。</p>
+<p>易文君如今隔三差五就进宫住两日，看萧羽，陪他说话。萧若瑾对此既不阻拦，也不多问，只当不知道。宫人们也都守规矩，不该说的一个字不说，天长日久，竟也相安无事。</p>
+<p>马车在宫门前停下。易文君掀帘下车，回头看叶鼎之：&quot;你回去吧，路远。&quot;</p>
+<p>&quot;嗯。&quot;叶鼎之应着，却没走。</p>
+<p>易文君知道他心里那点想法，也不点破，只低声道：&quot;他就在宫墙那边，你若想……&quot;</p>
+<p>&quot;不想。&quot;叶鼎之打断她，语气平静，&quot;我就在这儿站一会儿，看着你进去就好。&quot;</p>
+<p>易文君看了他一眼，轻轻叹了口气，转身进了宫门。宫门在她身后缓缓合上，发出沉重的声响。</p>
+<p>叶鼎之站在宫墙外，没有走。他望着那道高高的宫墙，墙内是灯火通明的天启城，是他曾经兵临城下的地方，是他差一点搭上性命的地方。可如今他站在这里，心里竟没有半分恨意。</p>
+<p>他恨过萧若瑾吗？恨过。恨他夺走了文君，恨他让她在宫里蹉跎了那么多年。可后来他知道了，萧若瑾默许文君出宫，默许她隔三差五回来探视萧羽，默许萧羽偷溜出宫去找他们，甚至默许他叶鼎之活着。</p>
+<p>那道宫墙，明明可以关住所有人，萧若瑾却给它留了一道缝。</p>
+<p>墙那边，萧若瑾站在凤仪宫的书房里，面前摊着一本奏折，却一个字也看不进去。窗外的夜色很沉，他忽然放下笔，走到窗前，望着宫墙的方向。</p>
+<p>他知道那个人就在墙外。</p>
+<p>他看不见他，他也不需要看见他。他们之间隔着一道宫墙，隔着一个易文君，隔着一整个兵临城下的旧事。可他们都知道——那个人不会再打过来了，他也不会再追出去了。</p>
+<p>很多年前，萧若瑾年轻气盛的时候，想过要叶鼎之的命。可如今他看着那个少年在宫里一天天长大，看着他偶尔提起&quot;弟弟&quot;时眼睛发亮的样子，忽然觉得，有些账，算不清，也就不必算了。</p>
+<p>他叶鼎之好好活着，文君好好活着，两个孩子都好好活着——这天下，还有什么比这更好的结局呢？</p>
+<p>夜风穿过宫墙，吹动檐角的铜铃，叮当作响。</p>
+<p>墙外，叶鼎之站了很久，久到月亮都升到了中天。他忽然轻轻笑了一下，转身，往南走去。</p>
+<p>他没有回头。</p>
+<p>墙内，萧若瑾也放下了帘子，重新拿起那本奏折，翻了一页，又翻了一页。</p>
+<p>这一夜，两个男人隔着宫墙，谁也没有开口，却都明白了对方的意思。</p>
+<p>那是他们之间唯一一次，也是最后一次，隔着那道宫墙，达成的默契。</p>
+<hr class="divider">
+<p>转眼又是一年春。</p>
+<p>萧羽已经能熟门熟路地翻出宫墙了，那条通往茅草屋的路，他闭着眼睛都能走。茅草屋里多了很多他的东西：一把他常用的匕首，一件他落下的斗篷，还有无心用泥巴捏的、歪歪扭扭的小人——说是&quot;哥哥&quot;。</p>
+<p>无心又长高了一些，话也比从前多了。他每天追着萧羽问东问西：&quot;哥哥，天启城大不大？&quot;&quot;哥哥，皇宫是不是金子做的？&quot;&quot;哥哥，你什么时候带我去看看？&quot;</p>
+<p>萧羽被他问得招架不住，只好说：&quot;等你再大些，我带你去。&quot;</p>
+<p>&quot;那我快点长大！&quot;无心握着小拳头，信誓旦旦，&quot;我每天都吃两碗饭！&quot;</p>
+<p>&quot;两碗饭也不够你长这么快的。&quot;叶鼎之在旁边淡淡补了一句。</p>
+<p>&quot;爹！&quot;无心跺脚，&quot;你怎么老拆我台！&quot;</p>
+<p>易文君在一旁笑，萧羽也笑。黄昏的光从院门口照进来，把四个人的影子拉得很长很长。远处炊烟袅袅，鸡鸣犬吠，是一整个安稳的人间。</p>
+<p>萧羽忽然想，他从前以为，这世上最好的日子，就是母妃回宫来看他。如今才知道，最好的日子，是他出宫来看他们——看母妃在灶台边忙碌，看叶叔叔在院子里削竹剑，看弟弟追着母鸡满院子跑，看这一屋子的烟火气，把他的心填得满满当当。</p>
+<p>&quot;哥哥，&quot;无心扯着他的衣角，仰着小脸问，&quot;你明天还来吗？&quot;</p>
+<p>&quot;来。&quot;萧羽说，声音里带着笑意，&quot;我隔三差五就来。&quot;</p>
+<p>&quot;拉钩！&quot;</p>
+<p>&quot;拉钩。&quot;</p>
+<p>小指头勾着小指头，在黄昏的光里，晃了晃。</p>
+<p>一百年不许变。</p>
+<nav class="pager"><a class="prev" href="卷三.html">← 卷三 茅屋炊烟</a><a class="next" href="卷五.html">卷五 东君酒庐 →</a></nav>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p>《少年白马·人间灯火》——《少年白马醉春风》同人结局改写 · 长篇完结</p>
+    <p>本作品为读者心愿向同人改写，非原著剧情走向；人物与世界观属于《少年白马醉春风》原作（作者：周木楠）。免费分享，请勿用于商业用途。</p>
+  </div>
+</footer>
+</body>
+</html>

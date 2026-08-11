@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>卷五 东君酒庐 - 少年白马·人间灯火</title>
+<style>
+/* ===== 少年白马·人间灯火 站点样式 ===== */
+:root {
+  --bg: #f7f3ec;
+  --bg-deep: #efe7da;
+  --ink: #3a3228;
+  --ink-soft: #6b5f4f;
+  --accent: #8a3b3b;
+  --accent-dark: #6e2f2f;
+  --gold: #b08d57;
+  --paper: #fffdf8;
+  --line: #e3d8c6;
+  --header-bg: #2b2620;
+  --header-ink: #f2ead9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.9;
+}
+
+.container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+/* ===== 头部导航 ===== */
+.site-header {
+  background: var(--header-bg);
+  position: sticky; top: 0; z-index: 50;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 20px; }
+.brand {
+  color: var(--header-ink); font-size: 1.25rem; font-weight: 700; letter-spacing: 2px;
+  text-decoration: none;
+}
+.site-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.site-nav a {
+  color: #c9bda6;
+  text-decoration: none; padding: 4px 12px; border-radius: 999px; font-size: .95rem;
+  transition: background .2s, color .2s;
+}
+.site-nav a:hover { background: rgba(255,255,255,.12); color: #fff; }
+.site-nav a.active { background: var(--accent); color: #fff; }
+
+/* ===== 页脚 ===== */
+.site-footer {
+  margin-top: 60px; padding: 30px 0 40px;
+  background: var(--header-bg); color: #a99d89;
+  font-size: .85rem; text-align: center; line-height: 1.8;
+}
+
+/* ===== 首页 Hero ===== */
+.hero { text-align: center; padding: 72px 20px 48px; }
+.hero h1 {
+  font-size: 2.6rem; letter-spacing: 6px; color: var(--accent-dark);
+  text-shadow: 0 1px 0 rgba(255,255,255,.6);
+}
+.hero .sub { margin-top: 10px; color: var(--gold); font-size: 1.05rem; letter-spacing: 2px; }
+.hero .desc { margin-top: 22px; color: var(--ink-soft); line-height: 2; }
+.hero-actions { margin-top: 34px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 10px 30px; border-radius: 999px; text-decoration: none;
+  font-size: 1rem; letter-spacing: 1px; transition: all .2s; border: 1px solid transparent;
+}
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-dark); }
+.btn.ghost { border-color: var(--gold); color: var(--accent-dark); }
+.btn.ghost:hover { background: var(--bg-deep); }
+
+/* ===== 通用区块 ===== */
+.page-hero { text-align: center; padding: 48px 20px 28px; }
+.page-hero h1 { font-size: 2rem; letter-spacing: 4px; color: var(--accent-dark); }
+.page-hero p { color: var(--ink-soft); margin-top: 8px; }
+.index-section { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; margin-bottom: 26px; }
+.index-section h2 { color: var(--accent-dark); font-size: 1.25rem; letter-spacing: 2px; margin-bottom: 14px; border-left: 4px solid var(--gold); padding-left: 12px; }
+.index-section p { color: var(--ink); margin-bottom: 10px; text-indent: 0; }
+.plain-list { list-style: none; }
+.plain-list li { padding: 6px 0; color: var(--ink-soft); }
+.plain-list li::before { content: "· "; color: var(--gold); }
+
+/* ===== 卷册速览 ===== */
+.vol-strip { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.vol-item {
+  width: 108px; padding: 14px 8px; text-align: center;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  transition: transform .2s, box-shadow .2s;
+}
+.vol-item:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,.08); }
+.vol-item span { display: block; color: var(--gold); font-size: .85rem; letter-spacing: 1px; }
+.vol-item p { margin-top: 6px; color: var(--accent-dark); font-weight: 700; }
+
+/* ===== 目录 ===== */
+.toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; padding: 10px 0 30px; }
+.vol-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; }
+.vol-card h2 { color: var(--accent-dark); font-size: 1.15rem; letter-spacing: 2px; margin-bottom: 12px; border-left: 4px solid var(--gold); padding-left: 10px; }
+.vol-card ul { list-style: none; }
+.vol-card li { padding: 4px 0; }
+.vol-card a { color: var(--ink); text-decoration: none; }
+.vol-card a:hover { color: var(--accent); }
+
+/* ===== 阅读页 ===== */
+.reader { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
+.vol-title { text-align: center; font-size: 2rem; letter-spacing: 6px; color: var(--accent-dark); margin: 20px 0 30px; }
+.chapter-title { text-align: center; font-size: 1.35rem; letter-spacing: 3px; color: var(--accent); margin: 34px 0 22px; }
+.reader p {
+  font-size: 1.06rem; text-indent: 2em; margin-bottom: 18px; color: var(--ink);
+}
+.divider { border: none; border-top: 1px dashed var(--gold); margin: 34px auto; width: 40%; }
+
+/* ===== 上下章 ===== */
+.pager { display: flex; justify-content: space-between; gap: 12px; margin: 48px 0 20px; }
+.pager a {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 999px;
+  padding: 8px 20px; text-decoration: none; color: var(--accent-dark); font-size: .95rem;
+  transition: all .2s; max-width: 46%;
+}
+.pager a:hover { background: var(--bg-deep); border-color: var(--gold); }
+.pager .disabled { visibility: hidden; }
+
+/* ===== 人物页 ===== */
+.char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; padding: 10px 0 30px; }
+.char-card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+  padding: 24px; display: flex; gap: 18px; align-items: flex-start;
+  border-top: 4px solid var(--accent, var(--gold));
+  transition: transform .2s, box-shadow .2s;
+}
+.char-card:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(0,0,0,.08); }
+.char-avatar { flex: 0 0 110px; }
+.char-avatar svg { width: 110px; height: 110px; border-radius: 50%; background: var(--bg-deep); }
+.char-info h2 { color: var(--accent-dark); font-size: 1.3rem; letter-spacing: 2px; }
+.char-title { color: var(--gold); font-size: .9rem; margin-top: 2px; }
+.char-role { color: var(--ink-soft); font-size: .88rem; margin-top: 6px; }
+.char-tags { color: var(--ink-soft); font-size: .85rem; margin-top: 8px; line-height: 1.7; }
+.char-card blockquote {
+  margin-top: 10px; padding: 8px 12px; background: var(--bg); border-left: 3px solid var(--gold);
+  color: var(--accent-dark); font-size: .92rem; font-style: italic;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.9rem; }
+  .header-inner { flex-direction: column; }
+  .char-card { flex-direction: column; align-items: center; text-align: center; }
+  .char-card blockquote { text-align: left; }
+  .reader p { font-size: 1rem; }
+}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">少年白马·人间灯火</a>
+    <nav class="site-nav">
+        <a href="index.html">首页</a>
+        <a href="toc.html" class="active">目录</a>
+        <a href="characters.html">人物</a>
+        <a href="about.html">关于</a>
+        
+    </nav>
+  </div>
+</header>
+<main class="container reader">
+<h1 class="vol-title">卷五 东君酒庐</h1>
+<p>姑苏城外，三里坡。</p>
+<p>那坡地原本是一片荒地，长着几棵歪脖子柳树和半人高的野草。后来隔三差五就有牛车往那儿拉料，石头、木料、青瓦，一车一车地卸。住在附近的农人看了稀奇，问赶车的：&quot;这是要盖什么？&quot;</p>
+<p>&quot;说是要开个酒庐。&quot;</p>
+<p>&quot;酒庐？谁家这么阔气，在荒地头上开酒庐？&quot;</p>
+<p>&quot;听说是天启来的，姓百里。&quot;</p>
+<p>农人们啧啧两声，也没往心里去。可没过多久，那荒地真就立起了一栋二层小楼。楼下是敞亮的大堂，摆着十几张桌子，楼上是雅间，挂着竹帘。门前立着一块新刻的匾，龙飞凤舞四个大字——</p>
+<p>东君酒庐。</p>
+<p>匾是百里东君亲手写的，写完得意地拉着叶鼎之来看：&quot;云哥，你看我这字，是不是又精进了？&quot;</p>
+<p>叶鼎之看了一眼：&quot;嗯，比上回好。上回那个&#x27;庐&#x27;字少一横。&quot;</p>
+<p>&quot;那是草书！草书懂不懂！&quot;百里东君跳脚。</p>
+<p>&quot;我不懂。&quot;叶鼎之慢悠悠道，&quot;可你把它挂出去，来往读书人看见&#x27;庐&#x27;字少一横，怕是要笑掉大牙。&quot;</p>
+<p>百里东君气得不行，又不得不承认他说得对，只好悻悻地回去重写了一张，这一回一笔一画，写完端详半天才满意地挂上去。</p>
+<p>&quot;东君酒庐。&quot;易文君站在门口念了一遍，笑道，&quot;这名字好。&quot;</p>
+<p>&quot;那是！&quot;百里东君得意地叉腰，&quot;往后云哥你喝酒，我管够！&quot;</p>
+<p>&quot;你管的酒，我哪回不是自己酿的。&quot;</p>
+<p>&quot;嗐！你酿的是你的，我酿的是我的，那能一样吗！&quot;百里东君被噎了一下，转头看见茅草屋方向，&quot;文君嫂子，明天开业，你们可一定得来捧场！带小无心！&quot;</p>
+<p>&quot;知道了。&quot;叶鼎之的声音从屋里传来。</p>
+<hr class="divider">
+<p>东君酒庐开业那天，来了不少客人。</p>
+<p>附近几个村子的农人端了自家腌的咸菜、晒的鱼干当贺礼，百里东君来者不拒，大手一挥：&quot;今日酒水全免，敞开了喝！&quot;</p>
+<p>正热闹着，门外忽然传来一阵马蹄声。一个年轻的声音笑道：&quot;百里东君，你开酒庐也不给我捎个信，是怕我喝穷你吗？&quot;</p>
+<p>百里东君一愣，抬头看见门口进来两个人。当先那人一身红衣，腰悬长剑，剑眉星目，正是雷梦杀。他身后跟着一个白衣少年，背着长枪，眉目清冷，是司空长风。</p>
+<p>&quot;雷梦杀！你怎么来了？&quot;</p>
+<p>&quot;路过姑苏，听说有个姓百里的在这儿开酒庐，我寻思着，除了你还能有谁？&quot;雷梦杀大笑，跟他用力抱了一下，又压低声音，&quot;叶鼎之呢？&quot;</p>
+<p>&quot;云哥在屋里头。&quot;百里东君也压低了声音，&quot;天启那边传他是死在了城楼下，你嘴严实些。&quot;</p>
+<p>&quot;我知道。&quot;雷梦杀正色道，&quot;当年我还替他难受了整整三天。如今知道他还活着，我这心总算放下了。&quot;他顿了顿，&quot;你放心，一个字不会往外说。&quot;</p>
+<p>大堂里，雷梦杀自来熟，跟满桌农人称兄道弟，喝得面红耳赤；司空长风话少，只默默饮酒，一双眼睛不动声色地把这小酒庐打量了个遍。</p>
+<p>&quot;司空兄弟，尝尝这个，文君嫂子做的酱牛肉，一绝！&quot;</p>
+<p>司空长风咬了一口，眉头微展：&quot;不错。&quot;</p>
+<p>正说着，叶鼎之从后院走出来。雷梦杀一见他，腾地站起来，张了张嘴，半天才憋出一句：&quot;你……你他娘的还真活着！&quot;</p>
+<p>&quot;怎么，你盼着我死？&quot;</p>
+<p>&quot;我盼着你死？&quot;雷梦杀气笑了，&quot;当年你在城楼上一头栽下去，老子在城头看得眼睛都红了！后来东君那小子跑得比兔子还快，我追了三天没追上！&quot;</p>
+<p>&quot;让你费心了。&quot;叶鼎之在桌边坐下，给自己倒了碗酒，&quot;喝。&quot;</p>
+<p>&quot;喝就喝！&quot;雷梦杀跟他碰了一下，&quot;不过我可跟你说好了，往后你在这儿，我就当不知道。江湖上没人会知道你叶鼎之还活着。&quot;</p>
+<p>&quot;嗯。&quot;</p>
+<p>&quot;这碗酒，敬你还活着。&quot;雷梦杀举碗一饮而尽。</p>
+<p>酒过三巡，雷梦杀有些上头，拍着桌子感叹：&quot;还是你们这儿好。天启城里勾心斗角，累得慌。哪像这儿，喝喝酒，种种菜，神仙日子。&quot;</p>
+<p>&quot;神仙日子，也得有人惦记。&quot;百里东君说，&quot;你这不就惦记着来了？&quot;</p>
+<p>&quot;那是！&quot;雷梦杀大笑，&quot;往后我隔三差五就来蹭酒！司空兄弟，你也来！&quot;</p>
+<p>&quot;我若路过，便来讨碗酒喝。&quot;司空长风淡淡道。</p>
+<p>那天喝到日头偏西，两人才告辞。百里东君送到路口，雷梦杀上了马，又勒住缰绳，压低了声音：&quot;东君，我在路上听了个消息。天外天那边不太平，有几个老家伙打着&#x27;为先宗主报仇&#x27;的旗号四处活动，还跟北境的人有来往。他们要找的是云哥。你让他……小心些。&quot;</p>
+<p>百里东君脸色微变，又很快恢复如常：&quot;知道了。我盯着呢。&quot;</p>
+<p>&quot;嗯。&quot;雷梦杀看了他一眼，打马而去。</p>
+<p>百里东君站在原地站了好一会儿，才转身往回走。走到门口，见叶鼎之靠在门框上，拎着个酒坛子，正望着远山。</p>
+<p>&quot;云哥，你怎么出来了？&quot;</p>
+<p>&quot;看你送人。&quot;叶鼎之说，&quot;雷梦杀跟你说什么了？&quot;</p>
+<p>&quot;没什么，叙旧。&quot;</p>
+<p>&quot;他方才压低了声音。&quot;叶鼎之淡淡道，&quot;我耳力好。&quot;</p>
+<p>百里东君沉默了一会儿，才低声说：&quot;天外天那边，有人打着你的旗号闹事，说是要替你报仇。&quot;</p>
+<p>叶鼎之没说话，望着远山，半晌才道：&quot;知道了。&quot;</p>
+<p>&quot;云哥，你……&quot;</p>
+<p>&quot;我没事。&quot;叶鼎之打断他，拍了拍他的肩，&quot;他们要找的是叶鼎之。可这世上，已经没有叶鼎之了。我是这茅草屋的主人，是无心的爹，是文君的丈夫。&quot;他顿了顿，声音很轻，&quot;他们找不着我。&quot;</p>
+<p>百里东君看着他，忽然觉得鼻子有点酸，仰头灌了一口酒，龇牙咧嘴地骂了一句：&quot;你这酒酿得也太烈了！&quot;</p>
+<p>&quot;那是你不胜酒力。&quot;</p>
+<p>&quot;谁不胜酒力！再来三坛我都不带眨眼的！&quot;</p>
+<p>&quot;那你先去把酒庐收拾了，明儿还要开张。&quot;</p>
+<p>&quot;你——你使唤我！我可是堂堂酒庐老板！&quot;</p>
+<p>&quot;老板也得收拾桌子。&quot;</p>
+<p>远处的夕阳沉下去，把两个人的影子拉得很长。茅草屋里飘出饭菜香，无心奶声奶气地喊：&quot;爹！百里叔叔！吃饭啦！&quot;</p>
+<p>百里东君立刻忘了收拾桌子的事：&quot;来了来了！今天有什么好菜？&quot;</p>
+<p>&quot;娘做了红烧肉！&quot;</p>
+<p>&quot;好嘞！&quot;</p>
+<hr class="divider">
+<p>转眼便到了年关。</p>
+<p>腊月二十三，百里东君早早关了酒庐，拎着两坛好酒和一挂鞭炮，大摇大摆往茅草屋来：&quot;云哥！文君嫂子！我来蹭年夜饭了！&quot;</p>
+<p>&quot;百里叔叔！&quot;无心第一个冲出来，一把抱住他的腿，&quot;你给我带什么了？&quot;</p>
+<p>&quot;带了好酒！&quot;百里东君把他抱起来，又从怀里掏出一包东西，&quot;还有——糖葫芦！&quot;</p>
+<p>&quot;哇！&quot;无心眼睛都亮了，抓过糖葫芦啃了一口，含含糊糊地说，&quot;百里叔叔最好了！&quot;</p>
+<p>&quot;那可不！&quot;百里东君得意洋洋地抱着他进了院子。</p>
+<p>院子里支起了桌子，摆满了菜。易文君系着围裙从灶房出来，笑道：&quot;东君来了？快坐，还有一个菜就好。&quot;</p>
+<p>&quot;嫂子辛苦了！我烧火！&quot;</p>
+<p>&quot;你别添乱。&quot;叶鼎之从屋里出来，手里拿着一叠碗，&quot;你这辈子烧火，哪回不是把灶房点着？&quot;</p>
+<p>&quot;那是意外！那次是柴火太潮！&quot;</p>
+<p>&quot;上上次呢？&quot;</p>
+<p>&quot;上上次……&quot;百里东君噎住了，梗着脖子，&quot;反正我不是烧火的料！我负责吃！&quot;</p>
+<p>年夜饭摆了一桌子：红烧肉、酱牛肉、清蒸鱼、炖鸡汤，还有一盘热气腾腾的饺子。百里东君站起来端起酒杯：&quot;这一杯，敬咱们能坐在一起吃这顿饭！敬云哥还活着，敬嫂子好好的，敬小无心健健康康长大！&quot;</p>
+<p>&quot;百里叔叔，那我敬什么？&quot;</p>
+<p>&quot;你敬——&quot;百里东君想了想，&quot;你敬你爹娘生了你这么个好儿子！&quot;</p>
+<p>无心被逗得咯咯笑，也端起自己的小酒杯——里头是甜米酒——奶声奶气地喊：&quot;干杯！&quot;</p>
+<p>&quot;干杯！&quot;</p>
+<p>四只杯子碰在一起，发出清脆的声响。窗外飘起了雪，一片一片落在院子里，落在屋脊上。屋里灯火通明，暖意融融。</p>
+<p>吃完饭，无心困得直打瞌睡，易文君把他抱在怀里轻声哼着歌，没一会儿，那小小的脑袋就歪在她怀里睡着了。</p>
+<p>&quot;云哥，&quot;百里东君端着酒，坐在屋檐下，望着远处零星炸开的爆竹，&quot;咱们哥俩喝一杯？&quot;</p>
+<p>&quot;嗯。&quot;</p>
+<p>&quot;你说，咱们年轻那会儿，想过会过这样的日子吗？&quot;</p>
+<p>&quot;没想过。&quot;</p>
+<p>&quot;我也没想过。&quot;百里东君说，&quot;年轻那会儿，我想的是仗剑走天涯，是名动天下。哪想到有一天，我就在这荒坡上开了个酒庐，天天琢磨怎么把酒酿得更好喝。&quot;</p>
+<p>&quot;不好吗？&quot;</p>
+<p>&quot;好。好得很。&quot;百里东君笑了，笑得很真，&quot;我这一辈子走过很多地方，喝过很多酒，到头来觉得，还是这儿的酒最好喝，还是这儿的日子最踏实。&quot;</p>
+<p>&quot;那是因为这儿有文君，有无心。&quot;叶鼎之说，&quot;你一个人住你那酒庐里，就不觉得冷清？&quot;</p>
+<p>&quot;冷清什么！我这叫清静！&quot;百里东君梗着脖子，又灌了一口酒，&quot;不过话说回来……云哥，你说咱们这日子，能一直这么过下去吗？&quot;</p>
+<p>&quot;能。&quot;叶鼎之的声音很轻，却很笃定，&quot;只要咱们都不出门去找事，事就不会找上咱们。&quot;</p>
+<p>&quot;话是这么说……&quot;百里东君想起雷梦杀那天说的话，张了张嘴，又咽了回去。</p>
+<p>叶鼎之看了他一眼，忽然说：&quot;天外天那边的事，我知道了。&quot;</p>
+<p>百里东君一愣：&quot;你怎么知道？&quot;</p>
+<p>&quot;你藏不住事。&quot;叶鼎之说，&quot;这两天你老往路口张望，看见生人就绷紧，当我瞎？&quot;</p>
+<p>百里东君张了张嘴，半晌，叹了口气：&quot;云哥，我不是想瞒你。我是怕你……又想起那些事。&quot;</p>
+<p>&quot;我不会。&quot;叶鼎之望着漫天飞雪，声音平静，&quot;当年那些事已经过去了。我死过一次，欠的债都还清了。如今这条命，是文君和无心的，也是你百里东君的。&quot;他顿了顿，&quot;我不会再让它出事了。&quot;</p>
+<p>百里东君看着他，忽然笑了，举起酒坛子：&quot;来，喝！为咱们死过一次的日子，干一杯！&quot;</p>
+<p>&quot;干。&quot;</p>
+<p>两个酒坛子碰在一起，在雪夜里发出清亮的声响。屋檐下的雪越积越厚，屋里传来易文君轻柔的歌声，和着无心均匀的呼吸声。</p>
+<p>这一夜，是这一家人在茅草屋和酒庐之间，过的第一个年。</p>
+<p>往后的每一年，他们都在一起过。</p>
+<hr class="divider">
+<p>开春之后，百里东君开始认认真真教无心练武。</p>
+<p>他教得极尽兴，每天天不亮就把无心从被窝里拎出来：&quot;小无心！起来练功了！习武之人，一日不可懈怠！&quot;</p>
+<p>无心迷迷糊糊地揉眼睛：&quot;百里叔叔……天还没亮呢……&quot;</p>
+<p>&quot;天亮就不叫练功了，叫晒太阳！&quot;百里东君不由分说把他抱到院子里，&quot;来，先扎马步！&quot;</p>
+<p>&quot;我不要扎马步！&quot;无心抗议，&quot;我爹说，学剑先学扎马步，好无聊！&quot;</p>
+<p>&quot;你爹那是老一套！&quot;百里东君大手一挥，&quot;叔叔教你个有趣的——醉拳！你看好了！&quot;</p>
+<p>他摆了个架势，摇摇晃晃地打了一套拳，脚步踉跄，出拳却虎虎生风，打到最后顺势往地上一倒，又借着酒劲一个鲤鱼打挺跃起来，稳稳站住，得意地冲无心扬了扬下巴：&quot;怎么样？帅不帅？&quot;</p>
+<p>&quot;帅！&quot;无心拍手，&quot;我要学！我要学！&quot;</p>
+<p>&quot;来！先学这一招——&#x27;醉卧沙场&#x27;！&quot;百里东君把他抱起来转了个圈，又往地上一放，&quot;卧倒！&quot;</p>
+<p>无心噗通倒在地上，又爬起来：&quot;然后呢？&quot;</p>
+<p>&quot;然后——装醉！&quot;百里东君示范，&quot;你看我——&#x27;哎呀，我喝多了，站不住了——&#x27;说着一头栽倒，又顺势一滚，滚到无心头边，&quot;然后趁人不备，一个扫堂腿！&quot;</p>
+<p>&quot;哈！&quot;无心学得有模有样，往地上一躺，&quot;我喝多了！我站不住了！&quot;然后一个骨碌滚出去，学着扫堂腿，把自己绊了个跟头。</p>
+<p>&quot;好好好！有天赋！&quot;百里东君笑得前仰后合，&quot;再来再来！&quot;</p>
+<p>叶鼎之坐在屋檐下，手里削着一根竹条，看着院子里闹成一团的两个人，嘴角挂着淡淡的笑意。易文君端着茶出来，笑道：&quot;东君这是要把无心教成小酒鬼。&quot;</p>
+<p>&quot;不会。&quot;叶鼎之淡淡道，&quot;他那套醉拳，能学个三成就不错了。&quot;</p>
+<p>&quot;那你还让他教？&quot;</p>
+<p>&quot;让他教。&quot;叶鼎之说，&quot;无心喜欢他。孩子喜欢谁，就跟谁玩，玩着玩着，就长大了。&quot;</p>
+<p>易文君在他身边坐下，看着院子里那个追着百里东君跑的小小身影，忽然问：&quot;鼎之，你说无心长大以后，会是什么样？&quot;</p>
+<p>&quot;像他娘，好看。&quot;叶鼎之想也不想，&quot;像我，能打。&quot;</p>
+<p>&quot;还有呢？&quot;</p>
+<p>&quot;还有……&quot;叶鼎之想了想，&quot;像东君，爱笑。像他哥哥，心软。&quot;</p>
+<p>易文君笑了，把头靠在他肩上，望着院子里的春光，声音懒洋洋的：&quot;那挺好的。&quot;</p>
+<p>&quot;嗯，挺好的。&quot;</p>
+<p>院子里，无心追不上百里东君，急得直跺脚：&quot;百里叔叔你慢点！你欺负小孩！&quot;</p>
+<p>&quot;这叫轻功！&quot;百里东君在前面跑得得意，&quot;想学吗？&quot;</p>
+<p>&quot;想！&quot;</p>
+<p>&quot;那先扎马步！&quot;</p>
+<p>&quot;我不要扎马步——&quot;</p>
+<p>&quot;那就不教你轻功！&quot;</p>
+<p>&quot;……好吧，我扎。&quot;无心瘪着嘴，乖乖蹲了个马步，蹲了没一会儿，腿一软，一屁股坐在地上，&quot;我腿酸……&quot;</p>
+<p>&quot;这才多久！&quot;百里东君走过来蹲在他面前，&quot;你爹当年扎马步，一扎就是两个时辰，都不带晃的。&quot;</p>
+<p>&quot;真的？我爹这么厉害？&quot;</p>
+<p>&quot;那可不！&quot;百里东君指了指屋檐下的叶鼎之，&quot;你爹年轻的时候，可是天下第一——&quot;</p>
+<p>&quot;东君。&quot;叶鼎之的声音从屋檐下传来，不轻不重。</p>
+<p>百里东君立刻改口：&quot;天下第一英俊！&quot;他冲无心挤挤眼，&quot;等你爹不在的时候，叔叔再给你讲他当年的英雄事迹。&quot;</p>
+<p>&quot;好！&quot;无心眼睛亮晶晶的，跟他拉钩，&quot;不许骗人！&quot;</p>
+<p>&quot;骗你是小狗！&quot;</p>
+<p>叶鼎之在屋檐下看着这一大一小嘀嘀咕咕，摇了摇头，继续削他的竹条。院子里春风暖融融地吹过来，把无心扎着两个小揪揪的头发吹得乱七八糟。</p>
+<hr class="divider">
+<p>日子一天天过去，东君酒庐的生意越来越好。百里东君的酒酿得好，人又豪爽，十里八乡的人都爱来他这儿打酒。遇上穷苦的，酒钱说免就免，还搭上一碟花生米。</p>
+<p>&quot;你这买卖，&quot;叶鼎之有时看不过眼，&quot;照你这么送法，迟早关门。&quot;</p>
+<p>&quot;关门就关门！&quot;百里东君满不在乎，&quot;我开酒庐，图的是高兴，不是挣钱！&quot;</p>
+<p>&quot;那你图什么？&quot;</p>
+<p>&quot;图——&quot;百里东君想了想，笑道，&quot;图有人能陪我说说话。图云哥你隔三差五能来喝两杯。图小无心馋了能来蹭顿好的。图这人间烟火气，热闹！&quot;</p>
+<p>叶鼎之被他这一番话堵得没话说，半晌才道：&quot;你倒是想得开。&quot;</p>
+<p>&quot;那是！&quot;百里东君得意地给他倒酒，&quot;来，云哥，尝尝我这新酿的桃花酿！&quot;</p>
+<p>叶鼎之接过来尝了一口，品了品：&quot;还行。比上回那个强。&quot;</p>
+<p>&quot;什么叫还行！这可是我研究了三个月的心血！&quot;</p>
+<p>&quot;桃花香，入口甜，后味有点涩。&quot;叶鼎之慢悠悠道，&quot;你这酒，桃花放多了。&quot;</p>
+<p>百里东君愣了一下，低头尝了一口，又尝了一口，忽然泄了气：&quot;还真是……我这人，就是管不住手，一高兴就多放。&quot;</p>
+<p>&quot;下回少放两把。&quot;</p>
+<p>&quot;知道了知道了。&quot;百里东君嘟囔着，忽然眼睛一亮，&quot;云哥，要不你来给我当酿酒师傅？你酿的酒，那才叫一绝！&quot;</p>
+<p>&quot;不来。&quot;叶鼎之想都不想，&quot;我酿的酒，只给家里人喝。&quot;</p>
+<p>&quot;我也是家里人！&quot;</p>
+<p>&quot;你是邻居。&quot;</p>
+<p>&quot;邻居也是家里人！&quot;百里东君不服气，&quot;我可是你生死之交！你这条命都是我捡回来的！&quot;</p>
+<p>&quot;是你捡的。&quot;叶鼎之承认，&quot;所以我不收你酒钱。&quot;</p>
+<p>&quot;……这还差不多。&quot;百里东君嘀咕了一句，又笑了，举起酒碗，&quot;来，云哥，干一个！&quot;</p>
+<p>&quot;干。&quot;</p>
+<p>两个人在酒庐的屋檐下碰了碰碗，一饮而尽。远处的田野里，麦子已经抽了穗，绿油油的一片，风一吹，便掀起一层一层的浪。</p>
+<p>日子就那样过着，平平淡淡，又热气腾腾。</p>
+<hr class="divider">
+<p>那年夏天的一个傍晚，酒庐里来了一个陌生的客人。</p>
+<p>那人一身黑袍，风尘仆仆，进门也不说话，只要了一坛酒，坐在角落里默默地喝。百里东君照例热情招呼，那人却只淡淡应了一声，目光落在柜台上，似是不经意地问了一句：&quot;店家，听说你这儿……住着一位姓叶的先生？&quot;</p>
+<p>百里东君的手顿了一下，面上却不动声色，笑道：&quot;姓叶的？我这儿没有姓叶的，倒是有个姓易的嫂子，天天来打酒。&quot;</p>
+<p>&quot;是吗。&quot;那人不再多问，低头喝完酒，丢下几枚铜钱，起身走了。</p>
+<p>百里东君送走他，脸上的笑渐渐收了。他关上门，快步往后院走，叶鼎之正蹲在院子里喂鸡，头也不抬：&quot;人走了？&quot;</p>
+<p>&quot;走了。&quot;百里东君在他身边蹲下来，压低声音，&quot;云哥，那人不对劲，他问的是你。他衣角绣着个暗纹——天外天的。&quot;</p>
+<p>叶鼎之喂鸡的手停了一下，又继续撒米：&quot;知道了。&quot;</p>
+<p>&quot;云哥，要不你带着嫂子和无心，换个地方住？&quot;百里东君难得认真，&quot;他们找上门来了。&quot;</p>
+<p>&quot;不换。&quot;叶鼎之说，&quot;这屋子是我和文君的家，无心在这儿长大。我们不走。&quot;</p>
+<p>&quot;可是——&quot;</p>
+<p>&quot;东君。&quot;叶鼎之抬头看着他，&quot;天外天的人找了我十年。他们要找的是当年那个叶鼎之，可我已经不是了。他们若真要来，我便告诉他们——叶鼎之死了，死在天启城楼下，尸骨都化成灰了。站在他们面前的，不过是个种菜喂鸡的乡野村夫。&quot;</p>
+<p>百里东君张了张嘴，半晌，苦笑道：&quot;你倒是想得开。&quot;</p>
+<p>&quot;想不开，活不到今天。&quot;叶鼎之站起身，拍了拍手上的米糠，&quot;你放心吧，他们翻不出什么浪来。倒是你——往后见了生人，别把什么都写在脸上。你方才那一下，我隔着一道墙都听见你心跳漏了半拍。&quot;</p>
+<p>&quot;我那是紧张你！你还怪我！&quot;</p>
+<p>&quot;不怪你。&quot;叶鼎之难得笑了一下，&quot;谢你。&quot;</p>
+<p>百里东君一愣，随即咧开嘴笑了，一拳锤在他肩上：&quot;嗐，跟我客气什么！走，喝酒去！我那坛桃花酿今儿刚开封，正好——&quot;</p>
+<p>他话音未落，门口传来无心的声音：&quot;百里叔叔！我娘说今晚吃鱼，让你把酒带过来！&quot;</p>
+<p>&quot;来啦来啦！&quot;百里东君扯着嗓子应了一声，又压低声音跟叶鼎之说，&quot;云哥，那事先别跟嫂子和无心说，让他们操心做什么。&quot;</p>
+<p>&quot;嗯。&quot;</p>
+<p>&quot;走，吃鱼去！&quot;</p>
+<p>暮色四合，炊烟袅袅。两个人一前一后往茅草屋走，身后是渐渐暗下来的天，和渐渐亮起来的灯火。</p>
+<p>那个黑袍人再也没有来过。可从那以后，百里东君的酒庐门口，多了一道暗哨——是他在江湖上的旧友，隔三差五便来坐坐，说是喝酒，实则是替他把眼线盯着。</p>
+<p>叶鼎之知道，却没点破。他只当不知，照旧种菜、喂鸡、削竹剑，只是夜里，偶尔会在屋檐下多坐一会儿，望着北边的方向，神色平静。</p>
+<p>他等的人若来，他接着便是。</p>
+<p>这人间，他好不容易才拿回来的，谁也别想再夺走。</p>
+<hr class="divider">
+<p>秋深了，桂花开了满院。</p>
+<p>百里东君又在酒庐里张罗了一桌好菜，请叶鼎之一家来过节。无心在院子里追着一只桂花树下打转的猫跑，跑得满头大汗，咯咯直笑。</p>
+<p>&quot;无心！别追猫了！洗手吃饭！&quot;易文君在屋里喊。</p>
+<p>&quot;来啦！&quot;无心一溜烟跑进来，爬上凳子，眼巴巴地看着桌上的菜，&quot;哇，好多菜！百里叔叔，你过什么节？&quot;</p>
+<p>&quot;桂花节！&quot;百里东君一本正经，&quot;桂花开了，就得喝酒吃菜！这是江湖规矩！&quot;</p>
+<p>&quot;江湖规矩？&quot;无心歪着头，&quot;我爹怎么没说过？&quot;</p>
+<p>&quot;你爹不懂。&quot;百里东君给他夹了一块桂花糕，&quot;你爹那叫无趣！你看叔叔，多有情趣！&quot;</p>
+<p>&quot;嗯！百里叔叔最有情趣！&quot;无心咬了一口桂花糕，含糊不清地说，&quot;百里叔叔，我长大了，要开一家比你的还大的酒庐！卖全天下最好喝的酒！&quot;</p>
+<p>&quot;哟呵，志向不小！&quot;百里东君乐了，&quot;那叔叔可得把看家本事都教给你！来，先学认酒——这坛是桃花酿，这坛是桂花酿——&quot;</p>
+<p>&quot;别教他喝酒。&quot;叶鼎之从门外进来，手里拎着一坛酒，&quot;他还小。&quot;</p>
+<p>&quot;我知道还小！我就是让他闻闻味儿！&quot;百里东君不服气，&quot;闻闻又不会醉！&quot;</p>
+<p>&quot;他闻着闻着就尝，尝着尝着就喝。&quot;叶鼎之把酒坛放在桌上，&quot;你小时候，就是这么被你师父灌大的？&quot;</p>
+<p>&quot;我师父那是——&quot;百里东君噎住了，&quot;算了算了，不教了！小无心，等你长大了，叔叔再教你！&quot;</p>
+<p>&quot;好！&quot;无心郑重地点点头，伸出小指头，&quot;拉钩！&quot;</p>
+<p>&quot;拉钩！&quot;</p>
+<p>一大一小两个指头勾在一起，在桂花香里晃了晃。</p>
+<p>酒过三巡，百里东君有些醉意，靠在椅子上，望着院子里那棵桂花树，忽然说：&quot;云哥，我忽然想起一件事。&quot;</p>
+<p>&quot;什么事？&quot;</p>
+<p>&quot;那年你说，等天下太平了，要找个地方住下来，种一院子的花。&quot;百里东君眯着眼笑，&quot;如今太平了，你也住下来了，花也种了——你种的这些花，够不够啊？&quot;</p>
+<p>叶鼎之看了看院子里那几株桂花、几丛茉莉，还有墙角的几株野菊，想了想，说：&quot;还差一株梅。&quot;</p>
+<p>&quot;梅？&quot;</p>
+<p>&quot;冬天开的梅。&quot;叶鼎之说，&quot;明年开春，我在墙角栽一株。往后每年冬天，都有花看。&quot;</p>
+<p>&quot;那我也栽一株！&quot;百里东君说，&quot;我栽在酒庐门口！到时候你那株开了，我这株也开了，隔着一里地，闻着味儿都能下酒！&quot;</p>
+<p>&quot;嗯。&quot;</p>
+<p>&quot;云哥，你这个人，说话总是一个&#x27;嗯&#x27;字。&quot;百里东君嫌弃道，&quot;你就不能说点别的？&quot;</p>
+<p>&quot;能。&quot;叶鼎之想了想，说，&quot;谢谢你，东君。&quot;</p>
+<p>百里东君愣了一下，随即哈哈大笑起来，笑得眼泪都出来了：&quot;你他娘的，一年到头不说一句好话，一说就让我想哭！&quot;</p>
+<p>&quot;那你别哭。&quot;叶鼎之淡淡道，&quot;哭了我也不哄。&quot;</p>
+<p>&quot;谁要你哄！我自己喝！&quot;百里东君仰头灌了一大碗酒，抹了把嘴，又笑了，&quot;云哥，咱说好了——明年栽梅，后年看雪，大后年，等无心长大点，咱爷俩带着他，把这一片山山水水都走一遍！&quot;</p>
+<p>&quot;好。&quot;</p>
+<p>&quot;说定了！&quot;</p>
+<p>桂花香从窗外飘进来，混着酒香，混着饭菜香，混着无心咯咯的笑声，混成这个秋天最温暖的味道。远处的天边，晚霞烧得正旺，像一坛陈年的好酒，泼洒在人间。</p>
+<p>日子还长，酒还够喝，人还在。</p>
+<p>这就够了。</p>
+<nav class="pager"><a class="prev" href="卷四.html">← 卷四 宫墙内外</a><a class="next" href="卷六-1.html">卷六 一、十六岁 →</a></nav>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p>《少年白马·人间灯火》——《少年白马醉春风》同人结局改写 · 长篇完结</p>
+    <p>本作品为读者心愿向同人改写，非原著剧情走向；人物与世界观属于《少年白马醉春风》原作（作者：周木楠）。免费分享，请勿用于商业用途。</p>
+  </div>
+</footer>
+</body>
+</html>
